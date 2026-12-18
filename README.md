@@ -9,4 +9,4 @@
 
 
 
-友情链接：一位优秀的新生自己重新制作的unimelb学生门户网站：https://melbsync.com/
+友情链接：一位优秀同校生自己重新制作的unimelb学生门户网站：https://melbsync.com/
