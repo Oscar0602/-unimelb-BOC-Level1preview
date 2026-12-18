@@ -1,0 +1,2951 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Principles of Marketing 8e 中文预习系统：按教材单元组织，概念卡 + 难点注解 + 自测 + 间隔复习。">
+<title>Principles of Marketing · 中文预习系统</title>
+<style>
+:root{
+  --paper:#F5F1E8;
+  --paper-2:#EFE9DC;
+  --card:#FFFDF7;
+  --ink:#14202B;
+  --ink-2:#33434F;
+  --muted:#6B7883;
+  --line:#E1D8C8;
+  --line-2:#D3C8B4;
+  --coral:#D24E2C;
+  --coral-dark:#A93A1D;
+  --coral-soft:#FAE5DC;
+  --teal:#1C6668;
+  --teal-soft:#DEEDEB;
+  --gold:#B4862F;
+  --gold-soft:#F6ECD6;
+  --navy:#0F1C26;
+  --navy-2:#162835;
+  --ok:#2F7D5A;
+  --bad:#B23A3A;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,32,43,.04),0 10px 30px -18px rgba(20,32,43,.25);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+svg{display:block;width:1em;height:1em;flex:none}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 88% -8%,rgba(210,78,44,.07),transparent 60%),
+    radial-gradient(700px 500px at -5% 30%,rgba(28,102,104,.06),transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+::selection{background:var(--coral-soft);color:var(--coral-dark)}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
+.sidebar{
+  background:var(--navy);color:#EDE6D8;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;padding:22px 16px 16px;overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#2c4252;border-radius:9px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 18px;border-bottom:1px solid rgba(237,230,216,.12)}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:0 0 42px;
+  background:linear-gradient(145deg,#E4693F,#B93B1D);
+  display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;
+  letter-spacing:.5px;box-shadow:0 8px 20px -8px rgba(210,78,44,.8);
+}
+.brand-title{font-family:var(--serif);font-size:17px;letter-spacing:.2px;line-height:1.25}
+.brand-sub{font-size:11.5px;color:#9BAEBC;letter-spacing:.4px;margin-top:2px}
+.nav-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7E93A3;margin:20px 10px 8px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;
+  color:#C9D5DE;font-size:13.5px;transition:.15s;border:1px solid transparent;width:100%;background:none;text-align:left;
+}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:rgba(210,78,44,.18);border-color:rgba(210,78,44,.35);color:#fff}
+.nav-item svg{width:16px;height:16px;flex:0 0 16px;opacity:.85}
+.nav-item .count{margin-left:auto;font-size:11px;background:rgba(255,255,255,.1);padding:1px 7px;border-radius:20px;color:#DCE6EC}
+.nav-item.active .count{background:var(--coral);color:#fff}
+.part-block{margin-top:6px}
+.part-title{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px;letter-spacing:.08em;
+  color:#8FA4B4;text-transform:uppercase;cursor:pointer;user-select:none;background:none;border:none;width:100%;text-align:left;
+}
+.part-title .num{
+  width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.08);display:grid;place-items:center;
+  font-size:10px;color:#CBD8E1;flex:0 0 18px
+}
+.part-title:hover{color:#E7EEF3}
+.part-chapters{display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.part-chapters.collapsed{display:none}
+.chapter-link{
+  display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-radius:8px;color:#AFC0CC;font-size:12.5px;line-height:1.45;
+  border-left:2px solid transparent;
+}
+.chapter-link:hover{background:rgba(255,255,255,.05);color:#fff}
+.chapter-link.active{color:#fff;background:rgba(255,255,255,.07);border-left-color:var(--coral)}
+.chapter-link .n{font-family:var(--serif);font-size:11px;color:#7E93A3;flex:0 0 14px;text-align:right}
+.chapter-link .zh{display:block;font-size:11px;color:#7E93A3;margin-top:1px}
+.chapter-link.active .zh{color:#A9BCC9}
+.sidebar-foot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid rgba(237,230,216,.12);font-size:11px;color:#7E93A3;line-height:1.6}
+.sidebar-foot b{color:#C9D5DE;font-weight:500}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.scrim{display:none}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+  padding:12px 34px;background:rgba(245,241,232,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--ink-2);transition:.15s
+}
+.icon-btn:hover{border-color:var(--line-2);background:#fff}
+.icon-btn svg{width:17px;height:17px}
+.crumb{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;min-width:0}
+.crumb span{white-space:nowrap;flex:0 0 auto}
+.crumb b{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;
+  background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap
+}
+.chip.flame{background:var(--gold-soft);border-color:#E8D5AC;color:#7A5716}
+.chip svg{width:14px;height:14px}
+.menu-btn{display:none}
+
+.page{padding:30px 34px 70px;max-width:1180px;width:100%;margin:0 auto;animation:rise .3s ease both}
+@keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+.page-head{margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:600;margin-bottom:8px}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:650}
+h1{font-family:var(--serif);font-size:34px;letter-spacing:-.01em}
+h2{font-size:20px}
+h3{font-size:16px}
+.page-sub{color:var(--muted);margin-top:8px;max-width:720px;font-size:14px}
+.serif{font-family:var(--serif)}
+
+/* ---------- generic ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:10px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt28{margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;
+  padding:10px 16px;border:1px solid transparent;font-size:13.5px;font-weight:600;transition:.15s;line-height:1.2;
+}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 18px -10px rgba(210,78,44,.9)}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{background:#fff;border-color:var(--ink-2)}
+.btn-soft{background:var(--teal-soft);color:var(--teal)}
+.btn-soft:hover{background:#D2E7E5}
+.btn-lg{padding:12px 20px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--paper-2);color:var(--ink-2);letter-spacing:.02em}
+.tag.coral{background:var(--coral-soft);color:var(--coral-dark)}
+.tag.teal{background:var(--teal-soft);color:var(--teal)}
+.tag.gold{background:var(--gold-soft);color:#7A5716}
+.tag.line{background:transparent;border:1px solid var(--line-2);color:var(--muted)}
+.stars{letter-spacing:1px;font-size:11px;color:var(--gold)}
+.divider{height:1px;background:var(--line);margin:18px 0}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.35fr .9fr;gap:18px;margin-bottom:20px}
+.hero-main{
+  background:linear-gradient(150deg,#14232F 0%,#1B3341 55%,#23414A 100%);
+  color:#F2EADA;border-radius:20px;padding:30px 30px 24px;position:relative;overflow:hidden;
+  box-shadow:0 24px 50px -30px rgba(15,28,38,.8);display:flex;flex-direction:column
+}
+.hero-main::after{
+  content:"";position:absolute;right:-70px;top:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(210,78,44,.35),transparent 65%);
+}
+.hero-main .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E59C83;font-weight:600}
+.hero-main h1{font-size:38px;margin:10px 0 8px;color:#FBF5E9;position:relative;z-index:1}
+.hero-main p{color:#B9C8D2;font-size:14px;max-width:520px;margin:0;position:relative;z-index:1}
+.hero-main .hero-actions{display:flex;gap:10px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-stats{margin-top:auto;padding-top:20px;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(242,234,218,.14);color:#9FB3C0;font-size:11.5px;letter-spacing:.04em;position:relative;z-index:1}
+.hero-side{display:flex;flex-direction:column;gap:16px}
+.stat-card{padding:18px 20px;display:flex;align-items:center;gap:16px}
+.ring-wrap{position:relative;width:84px;height:84px;flex:0 0 84px}
+.ring-wrap svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring-bg{stroke:#E9E1D2;fill:none}
+.ring-fg{stroke:var(--coral);fill:none;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-txt{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:700}
+.stat-num{font-family:var(--serif);font-size:26px;line-height:1.1}
+.stat-lab{font-size:12px;color:var(--muted)}
+.today-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.today-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffdf9}
+.today-item .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 32px}
+.today-item .ico svg{width:15px;height:15px}
+.today-item b{font-size:13.5px;display:block}
+.today-item span{font-size:11.5px;color:var(--muted)}
+.today-item .go{margin-left:auto}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:30px 0 14px}
+.section-head h2{font-family:var(--serif);font-size:23px}
+.section-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+.unit-card{padding:20px;position:relative;overflow:hidden;transition:.18s;display:flex;flex-direction:column;min-height:180px}
+.unit-card:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(20,32,43,.5)}
+.unit-card .big-num{font-family:var(--serif);font-size:52px;line-height:1;color:var(--paper-2);position:absolute;right:16px;top:8px}
+.unit-card h3{font-family:var(--serif);font-size:18px;margin-top:6px;position:relative;z-index:1;max-width:85%}
+.unit-card .zh{font-size:12.5px;color:var(--muted);margin-top:4px}
+.unit-card .chapters{margin-top:auto;padding-top:14px;font-size:11.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:5px}
+.unit-card .u-prog{height:4px;background:var(--paper-2);border-radius:4px;margin-top:12px;overflow:hidden}
+.unit-card .u-prog i{display:block;height:100%;background:var(--coral);border-radius:4px}
+
+.chapter-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chapter-row:last-child{border-bottom:none}
+.chapter-row .n{font-family:var(--serif);font-size:15px;color:var(--muted);width:26px;flex:0 0 26px;text-align:center}
+.chapter-row .t{min-width:0;flex:1}
+.chapter-row .t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter-row .t span{font-size:12px;color:var(--muted)}
+.chapter-row .bar{width:130px;height:5px;background:var(--paper-2);border-radius:5px;overflow:hidden;flex:0 0 130px}
+.chapter-row .bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.chapter-row .pct{font-size:11.5px;color:var(--muted);width:36px;text-align:right;flex:0 0 36px}
+
+.heat{display:flex;gap:3px;overflow-x:auto;padding-top:6px}
+.heat-col{display:flex;flex-direction:column;gap:3px}
+.heat-cell{width:13px;height:13px;border-radius:3px;background:#E9E2D4}
+.heat-cell[data-l="1"]{background:#F3C9B8}
+.heat-cell[data-l="2"]{background:#E79C7F}
+.heat-cell[data-l="3"]{background:#D2694A}
+.heat-cell[data-l="4"]{background:#A93A1D}
+.heat-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:10px;justify-content:flex-end}
+
+/* ---------- chapter ---------- */
+.ch-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px}
+.ch-num{
+  font-family:var(--serif);font-size:56px;line-height:.9;color:var(--coral);opacity:.9;
+  border-right:1px solid var(--line);padding-right:20px;flex:0 0 auto
+}
+.ch-titles{min-width:0}
+.ch-titles .en{font-family:var(--serif);font-size:27px;line-height:1.25;letter-spacing:-.01em}
+.ch-titles .zh{font-size:15px;color:var(--ink-2);margin-top:5px}
+.ch-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 22px;overflow-x:auto}
+.tab{
+  padding:10px 14px;font-size:13px;color:var(--muted);border:none;background:none;border-bottom:2px solid transparent;
+  margin-bottom:-1px;white-space:nowrap;font-weight:500
+}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--coral-dark);border-bottom-color:var(--coral);font-weight:600}
+.ch-progress{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.ch-progress .bar{width:150px;height:5px;background:var(--paper-2);border-radius:5px;overflow:hidden}
+.ch-progress .bar i{display:block;height:100%;background:var(--coral);border-radius:5px}
+
+.big-q{background:linear-gradient(135deg,#FFF9EE,#FBF0DF);border:1px solid #EEDDC2;border-radius:16px;padding:24px 26px}
+.big-q .lab{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.big-q p{font-family:var(--serif);font-size:21px;line-height:1.5;margin:8px 0 0;color:#3A2E1C}
+.one-line{font-size:14px;color:var(--ink-2);border-left:3px solid var(--coral);padding-left:14px;margin-top:18px;line-height:1.8}
+.obj-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fffdf9}
+.obj-item .n{
+  width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:11px;font-weight:700;
+  display:grid;place-items:center;flex:0 0 22px;margin-top:2px
+}
+.obj-item b{display:block;font-size:13.5px;font-weight:600}
+.obj-item span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+
+/* concept cards */
+.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.cc{padding:18px 19px;cursor:pointer;transition:.16s;position:relative;display:flex;flex-direction:column;gap:8px}
+.cc:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(20,32,43,.55)}
+.cc .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cc .top>div:last-child{flex:0 0 auto;white-space:nowrap}
+.cc .term{font-family:var(--serif);font-size:19px;line-height:1.3}
+.cc .zh{font-size:12.5px;color:var(--coral-dark);font-weight:600}
+.cc .def{font-size:13px;color:var(--ink-2);line-height:1.7}
+.cc .more{font-size:11.5px;color:var(--muted);margin-top:auto;display:flex;align-items:center;gap:4px}
+.cc.open{border-color:var(--coral);box-shadow:0 0 0 3px rgba(210,78,44,.08)}
+.cc .detail{display:none;border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+.cc.open .detail{display:block}
+.detail .block{margin-bottom:12px}
+.detail .block:last-child{margin-bottom:0}
+.detail .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px}
+.detail p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.detail .trap{background:var(--coral-soft);border-radius:9px;padding:10px 12px;font-size:12.5px;color:#7C2E18;line-height:1.7}
+.detail .quote{font-family:var(--serif);font-size:13.5px;color:#4A3D2B;background:var(--gold-soft);border-radius:9px;padding:11px 13px;line-height:1.65}
+.detail .quote i{display:block;font-style:normal;font-size:11.5px;color:#8A6B2E;margin-top:4px}
+
+/* hard spots */
+.hard-item{padding:0;overflow:hidden;margin-bottom:12px}
+.hard-q{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;width:100%;background:none;border:none;text-align:left}
+.hard-q .badge{font-size:10px;letter-spacing:.1em;background:var(--coral);color:#fff;padding:3px 7px;border-radius:5px;flex:0 0 auto}
+.hard-q b{font-size:14.5px}
+.hard-q .arrow{margin-left:auto;color:var(--muted);transition:.2s}
+.hard-item.open .arrow{transform:rotate(90deg)}
+.hard-body{display:none;padding:0 20px 20px;border-top:1px dashed var(--line)}
+.hard-item.open .hard-body{display:block}
+.hard-body .why,.hard-body .fix{margin-top:14px}
+.hard-body .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.hard-body .why .k{color:var(--bad)}
+.hard-body .fix .k{color:var(--ok)}
+.hard-body p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.sentence{margin-top:14px;background:#FBF7EE;border:1px solid #EDE2CE;border-radius:10px;padding:12px 14px}
+.sentence .en{font-family:var(--serif);font-size:13.5px;line-height:1.7;color:#3F3421}
+.sentence .zh{font-size:12.5px;color:var(--muted);margin-top:6px}
+.sentence .note{font-size:11.5px;color:var(--coral-dark);margin-top:6px}
+
+/* quiz */
+.quiz-box{max-width:760px;margin:0 auto}
+.q-meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.q-progress{flex:1;height:4px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+.q-progress i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.q-stem{font-size:16.5px;line-height:1.75;font-weight:600;margin:6px 0 18px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{
+  display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:11px;
+  background:#fffdf9;text-align:left;font-size:13.5px;line-height:1.65;transition:.12s;width:100%
+}
+.q-opt:hover:not(:disabled){border-color:var(--ink-2);background:#fff}
+.q-opt .l{width:22px;height:22px;border-radius:6px;background:var(--paper-2);display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 22px;color:var(--muted)}
+.q-opt.correct{border-color:var(--ok);background:#EFF7F1}
+.q-opt.correct .l{background:var(--ok);color:#fff}
+.q-opt.wrong{border-color:var(--bad);background:#FBEFEF}
+.q-opt.wrong .l{background:var(--bad);color:#fff}
+.q-opt:disabled{cursor:default}
+.q-why{margin-top:16px;padding:14px 16px;border-radius:11px;background:var(--teal-soft);font-size:13px;line-height:1.75;color:#1B4A4B;display:none}
+.q-why.show{display:block}
+.q-why b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:var(--teal)}
+.quiz-result{text-align:center;padding:34px 24px}
+.score-big{font-family:var(--serif);font-size:64px;line-height:1;color:var(--coral)}
+.score-sub{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* review */
+.review-stage{max-width:720px;margin:0 auto}
+.flash{
+  background:linear-gradient(160deg,#FFFDF8,#FBF5E9);border:1px solid var(--line);border-radius:20px;
+  min-height:330px;padding:36px 34px;display:flex;flex-direction:column;cursor:pointer;
+  box-shadow:0 30px 60px -40px rgba(20,32,43,.6);transition:.2s;position:relative;overflow:hidden
+}
+.flash::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--coral)}
+.flash .fc-tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.flash .fc-term{font-family:var(--serif);font-size:34px;line-height:1.25;margin:14px 0 6px}
+.flash .fc-zh{font-size:15px;color:var(--coral-dark);font-weight:600}
+.flash .fc-hint{margin-top:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.flash .fc-back{display:none}
+.flash.flipped .fc-front{display:none}
+.flash.flipped .fc-back{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.fc-back .def{font-size:15px;line-height:1.8;margin:10px 0 0}
+.fc-back .ex{font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rate-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rate{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 6px;font-size:12px;display:flex;flex-direction:column;gap:2px;align-items:center;transition:.12s}
+.rate b{font-size:12.5px}
+.rate span{font-size:10.5px;color:var(--muted)}
+.rate:hover{transform:translateY(-1px)}
+.rate[data-r="0"]:hover{border-color:var(--bad);background:#FBEFEF}
+.rate[data-r="1"]:hover{border-color:var(--gold);background:var(--gold-soft)}
+.rate[data-r="2"]:hover{border-color:var(--teal);background:var(--teal-soft)}
+.rate[data-r="3"]:hover{border-color:var(--ok);background:#EFF7F1}
+.review-empty{text-align:center;padding:60px 20px}
+
+/* glossary */
+.search{
+  display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:10px 13px;max-width:420px;width:100%
+}
+.search svg{width:16px;height:16px;color:var(--muted);flex:0 0 16px}
+.search input{border:none;outline:none;background:none;font-size:13.5px;width:100%;font-family:inherit;color:var(--ink)}
+.gloss-table{width:100%;border-collapse:collapse}
+.gloss-table th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line-2);font-weight:600}
+.gloss-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+.gloss-table tr:hover td{background:#FFFCF5}
+.gloss-table .en{font-family:var(--serif);font-size:14px;font-weight:600}
+.gloss-table .zh{color:var(--coral-dark);font-size:12.5px;white-space:nowrap}
+.gloss-empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* method */
+.principle{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.principle:last-child{border-bottom:none}
+.principle .n{font-family:var(--serif);font-size:28px;color:var(--coral);width:38px;flex:0 0 38px;line-height:1.1}
+.principle b{font-size:15px;display:block}
+.principle .en{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:6px;font-weight:500}
+.principle p{margin:5px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.principle .cite{font-size:11px;color:var(--muted);margin-top:5px;font-style:italic}
+.plan-step{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.plan-step:last-child{border:none}
+.plan-step .time{font-family:var(--serif);font-size:13px;color:var(--teal);width:64px;flex:0 0 64px;font-weight:700}
+.plan-step b{font-size:13.5px;display:block}
+.plan-step span{font-size:12.5px;color:var(--muted)}
+
+/* settings */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row .lab b{display:block;font-size:13.5px}
+.set-row .lab span{font-size:12px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:none;background:none;padding:7px 12px;font-size:12px;color:var(--muted)}
+.seg button.active{background:var(--ink);color:#fff}
+select{font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
+
+/* misc */
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:6px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:99px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-back{position:fixed;inset:0;background:rgba(15,28,38,.55);display:none;place-items:center;z-index:90;padding:20px}
+.modal-back.show{display:grid}
+.modal{background:var(--card);border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.modal h3{font-family:var(--serif);font-size:20px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.7}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.lang-zh .en-sentence{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:60;transform:translateX(-102%);transition:.25s;height:100vh}
+  .sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.5)}
+  .menu-btn{display:grid}
+  .topbar{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .concept-grid,.g2{grid-template-columns:1fr}
+  .ch-head{gap:14px}
+  .ch-num{font-size:40px;padding-right:12px}
+  .ch-titles .en{font-size:22px}
+  h1{font-size:27px}
+  .hero-main{padding:24px 22px}
+  .hero-main h1{font-size:30px}
+  .scrim{position:fixed;inset:0;background:rgba(15,28,38,.45);z-index:55;display:none}
+  .scrim.show{display:block}
+  .g3,.g4{grid-template-columns:1fr}
+  .chapter-row .bar{display:none}
+  .rate-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .page{padding:16px 14px 60px}
+  #view .spread{flex-wrap:wrap}
+  .hero-main{padding:22px 18px}
+  .hero-main h1{font-size:26px}
+  .hero-main p{font-size:13px}
+  .hero-main .kicker{font-size:9.5px;letter-spacing:.1em}
+  .hero-main .hero-actions .btn{padding:10px 14px;font-size:13px}
+  .unit-card{min-height:150px}
+  .chapter-row{align-items:flex-start}
+  .chapter-row .n{margin-top:2px}
+  .chapter-row .t b{white-space:normal;line-height:1.4}
+  .ch-head{flex-wrap:wrap;gap:8px}
+  .ch-num{font-size:36px;border-right:none;padding-right:0}
+  .ch-titles .en{font-size:20px}
+  .tabs{gap:0}
+  .tab{padding:9px 10px;font-size:12.5px}
+  .flash{padding:26px 20px;min-height:300px}
+  .flash .fc-term{font-size:28px}
+  .today-item .go{padding:7px 10px}
+  .q-stem{font-size:15px}
+  .heat-cell{width:9px;height:9px}
+  .gloss-table th:nth-child(4),.gloss-table td:nth-child(4){display:none}
+  .gloss-table td{padding:9px}
+  .gloss-table,.gloss-table tbody,.gloss-table tr,.gloss-table td{display:block;width:100%}
+  .gloss-table thead{display:none}
+  .gloss-table tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .gloss-table td{border:none;padding:0}
+  .gloss-table td:nth-child(2){margin-top:2px}
+  .gloss-table td:nth-child(3){margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  #gch{width:100%}
+  .stat-num{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.sidebar,.topbar{display:none}.shell{display:block}.page{padding:0}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modal"></div>
+<input type="file" id="fileInput" accept="application/json" style="display:none" aria-hidden="true">
+<script>
+/* Principles of Marketing 8e — 内容数据（第 1–5 章） */
+const DATA = {
+  meta: {
+    title: "Principles of Marketing",
+    edition: "8th Edition · Pearson Australia 2021",
+    course: "MKTG10001 · University of Melbourne",
+    chapters: 14
+  },
+  parts: [
+    { n: 1, en: "Defining Marketing and the Marketing Process", zh: "定义营销与营销过程", chapters: [1, 2],
+      blurb: "先建立“营销=创造并获取顾客价值”的底层框架，再看企业战略如何给营销定方向。" },
+    { n: 2, en: "Understanding the Marketplace and Consumers", zh: "理解市场与消费者", chapters: [3, 4, 5],
+      blurb: "营销发生在环境里：先看宏观与微观力量，再学如何获取洞察，最后理解消费者与企业为何购买。" },
+    { n: 3, en: "Designing a Customer-Driven Strategy and Mix", zh: "设计顾客驱动战略与营销组合", chapters: [6, 7, 8, 9, 10, 11, 12, 13],
+      blurb: "全书的主战场：STP 定方向，产品/价格/渠道/传播四大工具落地，数字营销收尾。" },
+    { n: 4, en: "Extending Marketing", zh: "营销的延伸", chapters: [14],
+      blurb: "把营销放回社会：可持续性、伦理与法律，是当代营销的“底线与上限”。" }
+  ],
+  chapters: [
+    {
+      n: 1,
+      part: 1,
+      en: "Marketing: Creating and Capturing Customer Value",
+      zh: "营销：创造并获取顾客价值",
+      pages: "教材第 2–35 页",
+      minutes: 45,
+      star: 1,
+      bigQ: "营销到底在管理什么？为什么说“营销不是推销”？",
+      oneLine: "营销是一个闭环：先为顾客创造价值，再从顾客那里获得价值回报。",
+      objectives: [
+        { en: "Define marketing and outline the steps in the marketing process.", zh: "定义营销，并说出营销过程的五个步骤。" },
+        { en: "Explain the five core marketplace concepts.", zh: "解释市场中的五个核心概念：需要、欲望、需求、提供物、价值与满意。" },
+        { en: "Identify the key elements of a customer-driven marketing strategy.", zh: "识别顾客驱动营销战略的关键要素：选谁服务、价值主张、营销管理哲学。" },
+        { en: "Discuss customer relationship management and capturing value.", zh: "讨论顾客关系管理，以及企业如何从顾客处获取价值。" },
+        { en: "Describe the major trends changing the marketing landscape.", zh: "描述改变营销格局的主要趋势：数字、全球化、可持续。" }
+      ],
+      concepts: [
+        {
+          en: "Marketing", zh: "市场营销", star: 1,
+          def: "企业吸引顾客、建立牢固的顾客关系、为顾客创造价值，从而从顾客那里获得价值回报的过程。",
+          detail: "它有两个方向：一是“创造价值”——理解需要、设计提供物、传递满意；二是“获取价值”——形成销售、利润与顾客资产。推销（selling）只是传播组合中的一小块，营销的起点远在产品造出来之前。",
+          example: "Coles 的 Flybuys：先用积分和个性化优惠给顾客实惠（创造价值），再获得消费数据、复购与钱包份额（获取价值）。",
+          trap: "考试常设“营销就是推销/广告”的干扰项。判断标准：是否以顾客需要为起点、以关系与价值为终点。",
+          quote: "Marketing is the process by which companies engage customers, build strong customer relationships, and create customer value in order to capture value from customers in return.",
+          quoteZh: "营销是企业吸引顾客、建立牢固的顾客关系、创造顾客价值，以便从顾客那里获得价值回报的过程。",
+          quoteNote: "engage 在这里是“吸引并让顾客参与”，不是“订婚”；in return 是“作为回报”。"
+        },
+        {
+          en: "The Marketing Process", zh: "营销过程（五步）", star: 2,
+          def: "理解市场与顾客需要 → 设计顾客驱动的营销战略 → 构建整合营销方案 → 建立盈利性关系并让顾客满意 → 从顾客处获取价值。",
+          detail: "前四步都在“为顾客创造价值”，第五步才“获取价值”。这是一个闭环：获取到的利润与数据，反过来支持下一轮的价值创造。顺序题只考逻辑，不考死记：先懂顾客，再定战略，再做方案，再建关系，最后收获。",
+          example: "Mecca 先提供免费试妆、会员体验与教育内容（创造价值），再通过复购、会员等级与口碑获得利润（获取价值）。",
+          trap: "把“获取价值”当第一步，或把“做广告”当第二步。记住口诀：懂 → 定 → 做 → 关系 → 收获。"
+        },
+        {
+          en: "Needs, Wants and Demands", zh: "需要、欲望与需求", star: 1,
+          def: "需要（needs）是人类的基本缺失状态；欲望（wants）是受文化与社会影响后的具体形式；需求（demands）是有购买力支撑的欲望。",
+          detail: "营销者不创造需要，但会塑造欲望，并通过价格、渠道与可及性把欲望转成需求。混淆三者，就会误判市场：不是所有“想要”都能变成生意。",
+          example: "需要“解渴”→ 欲望“来一杯冰美式”→ 需求“愿意且买得起 5 澳元一杯”。",
+          trap: "“营销创造需要”是常见错误说法。营销影响的是欲望与需求。"
+        },
+        {
+          en: "Market Offerings", zh: "市场提供物", star: 1,
+          def: "投放到市场上、用于满足需要或欲望的产品、服务、信息或体验的组合。",
+          detail: "提供物不只是实体产品，还包括服务、体验、人物、地点、组织、信息和观念。竞争往往发生在“体验与附加价值”层，而不是核心产品本身。",
+          example: "Bunnings 卖的不只是电钻，还有免费 DIY 工作坊、 sausage sizzle 和“自己动手”的体验。",
+          trap: "把 offering 等同于“有形产品”，忽略服务与体验的差异化。"
+        },
+        {
+          en: "Customer Value and Satisfaction", zh: "顾客价值与满意", star: 2,
+          def: "顾客价值是感知收益与感知成本之差；顾客满意是感知绩效与购买前期望的比较。",
+          detail: "价值是相对竞争者而言的：同样的产品，谁能让顾客觉得“更值”，谁就赢。满意取决于期望管理：期望过高会失望，过低又吸引不到人。价值主张（value proposition）就是企业承诺交付的那组利益。",
+          example: "Aldi 用“少 SKU、低价格、质量够用”提供高性价比价值；它不是靠广告轰炸，而是靠价值主张清晰。",
+          trap: "“满意=产品质量好”不准确；满意是“感知绩效 vs 期望”的比较，期望也是营销要管理的变量。"
+        },
+        {
+          en: "Marketing Management Orientations", zh: "营销管理哲学（五种观念）", star: 3,
+          def: "生产观念、产品观念、推销观念、营销观念、社会营销观念——企业看待“以谁为中心”的五种方式。",
+          detail: "前三种以企业或产品为中心：生产观念假设需求大于供给；产品观念迷恋产品改良；推销观念靠强力推销清库存。营销观念以顾客为中心（先感知、再回应）；社会营销观念再进一步，兼顾顾客、企业与社会长期利益。",
+          example: "苹果更像营销观念：先理解需求再创新；Patagonia 更接近社会营销观念：把环保写进价值主张。",
+          trap: "推销观念 vs 营销观念：起点不同（工厂 vs 市场），终点不同（销量 vs 满意与关系）。这是选择题高频点。"
+        },
+        {
+          en: "Customer Relationship Management & Customer Equity", zh: "顾客关系管理与顾客资产", star: 2,
+          def: "CRM 是管理顾客信息、以最大化顾客忠诚的过程；顾客资产（customer equity）是所有现有与潜在顾客终身价值的总和。",
+          detail: "关系有层级：基本型 → 反应型 → 负责型 → 主动型 → 伙伴型。忠诚带来更高的顾客终身价值（CLV）与钱包份额（share of customer）。企业越来越重视“留住一个顾客的长期价值”，而不是一次成交。",
+          example: "澳洲四大行用房贷、信用卡、保险、App 把顾客的“钱包份额”做大，这就是在经营顾客资产。",
+          trap: "customer equity（顾客资产，公司视角、可货币化）≠ brand equity（品牌资产，顾客心智中的附加价值）。"
+        }
+      ],
+      hard: [
+        {
+          q: "难点 1：营销 ≠ 推销，到底差在哪？",
+          why: "中文里“营销”常被口语化成“卖货、搞推广”，而教材把营销定义为“创造并获取顾客价值”。如果按“卖货”理解，五步过程、营销观念、CRM 全都会读反。",
+          fix: "用一句话判断：营销在“产品存在之前”就开始（研究需要、设计价值），推销在“产品存在之后”才发生（把已有的东西卖出去）。做题时先问：这一步是在创造价值，还是在获取价值？",
+          sentence: {
+            en: "The aim of marketing is to create value for customers and to capture value from customers in return.",
+            zh: "营销的目标是为顾客创造价值，并从顾客那里获得价值回报。",
+            note: "aim 是“目标”；capture 原意“捕获”，在营销里常译“获取（价值/市场）”。"
+          }
+        },
+        {
+          q: "难点 2：顾客资产 vs 品牌资产，两个 equity 别混",
+          why: "两个词都翻成“资产”，但一个是“顾客终身价值的总和”（钱的视角），一个是“品牌名字带来的额外价值”（心智的视角）。案例题常问“企业投资品牌能带来什么”，答案往往同时涉及两者。",
+          fix: "记公式：顾客资产 = 顾客数量 × 平均终身价值；品牌资产 = 顾客愿意为品牌多付的钱 + 忠诚/联想/感知质量。前者是“顾客池子值多少钱”，后者是“牌子本身值多少钱”。"
+        }
+      ],
+      quiz: [
+        { q: "按照教材定义，营销的核心是：", opts: ["尽可能多地投放广告", "创造顾客价值并建立牢固的顾客关系", "用推销技巧把库存卖出去", "把价格降到竞争对手以下"], a: 1, why: "营销是“创造并获取顾客价值”的过程；广告、推销、降价都只是工具。" },
+        { q: "营销过程的正确顺序是：", opts: ["获取价值 → 理解需要 → 设计战略 → 构建方案 → 建立关系", "理解市场与需要 → 设计顾客驱动战略 → 构建整合方案 → 建立关系 → 获取价值", "设计战略 → 做广告 → 获取价值 → 理解顾客", "市场调研 → 定价 → 分销 → 促销"], a: 1, why: "前四步创造价值，最后一步获取价值，形成闭环。" },
+        { q: "消费者看到广告后“想要”最新款手机，但他暂时买不起。此时被影响的主要是：", opts: ["需要（need）", "欲望（want）", "需求（demand）", "价值（value）"], a: 1, why: "需要是基本缺失状态；被广告塑造成具体形式是欲望；有购买力支撑才成为需求。" },
+        { q: "一家公司只盯着现有产品的改良，却没发现顾客真正要的是“更便捷的出行方案”。这属于：", opts: ["营销近视症（marketing myopia）", "社会营销观念", "顾客资产", "市场细分"], a: 0, why: "营销近视症指把注意力放在产品而非顾客需要上。" },
+        { q: "顾客满意取决于：", opts: ["产品质量是否绝对最好", "价格是否最低", "感知绩效与期望的比较", "广告投放量"], a: 2, why: "满意 = 感知绩效 vs 期望；期望管理是营销的一部分。" }
+      ],
+      summary: [
+        { k: "一句话", v: "营销 = 创造顾客价值 + 获取价值回报，二者构成闭环。" },
+        { k: "五步", v: "懂需要 → 定战略 → 做方案 → 建关系 → 收获价值。" },
+        { k: "五种观念", v: "生产 / 产品 / 推销 / 营销 / 社会营销，重心从企业移向顾客与社会。" },
+        { k: "两个资产", v: "顾客资产看“顾客池值多少钱”，品牌资产看“牌子值多少钱”。" }
+      ],
+      checklist: [
+        "我能用一句话解释“营销不是推销”。",
+        "我能按顺序说出营销过程五步，并区分“创造价值/获取价值”。",
+        "我能举例说明需要、欲望、需求的差别。",
+        "我能区分推销观念与营销观念。"
+      ]
+    },
+    {
+      n: 2,
+      part: 1,
+      en: "Company and Marketing Strategy: Partnering to Build Customer Engagement, Value and Relationships",
+      zh: "公司战略与营销战略：合作建立顾客参与、价值与关系",
+      pages: "教材第 36–64 页",
+      minutes: 40,
+      star: 1,
+      bigQ: "营销战略从哪里来？为什么先有公司战略，才有营销组合？",
+      oneLine: "公司战略决定“做哪些业务、资源投哪里”，营销战略再把资源变成目标市场、定位与 4P。",
+      objectives: [
+        { en: "Explain company-wide strategic planning and its four steps.", zh: "解释公司层战略规划及其四个步骤。" },
+        { en: "Discuss how to design business portfolios and develop growth strategies.", zh: "讨论如何设计业务组合、制定增长战略。" },
+        { en: "Explain marketing's role in strategic planning.", zh: "说明营销在公司战略规划中的角色：与内部部门及外部伙伴合作。" },
+        { en: "Describe the elements of a customer value-driven marketing strategy and mix.", zh: "描述顾客价值驱动营销战略与营销组合的要素。" },
+        { en: "List the marketing management functions and measure marketing ROI.", zh: "列出营销管理职能，并说明如何衡量营销投资回报。" }
+      ],
+      concepts: [
+        {
+          en: "Strategic Planning", zh: "战略规划", star: 1,
+          def: "在组织的目标与能力、变化的市场机会之间，建立并维持战略匹配的过程。",
+          detail: "四步：定义使命 → 设定公司目标 → 设计业务组合 → 规划营销及其他职能战略。战略规划的产出是“方向与资源分配”，营销战略必须服从它。",
+          example: "Woolworths 把集团使命定为“为澳洲人提供更好的日常”，于是资源流向超市、在线、会员与本地供应链。",
+          trap: "把战略规划等同于“写营销计划”。前者是公司层，后者是职能层。"
+        },
+        {
+          en: "Mission Statement", zh: "使命陈述", star: 1,
+          def: "对组织目的的陈述：我们为谁服务、满足什么需要。",
+          detail: "好的使命是市场导向（顾客需要），不是产品导向（我们卖什么）。使命太窄会限制机会，太宽会失去方向。",
+          example: "“我们卖电钻”是产品导向；“我们帮助人们把家变成想要的样子”是市场导向。",
+          trap: "使命（mission）≠ 愿景（vision）。使命回答“我们为什么存在”，愿景回答“我们要成为什么”。"
+        },
+        {
+          en: "Business Portfolio & BCG Matrix", zh: "业务组合与 BCG 增长—份额矩阵", star: 3,
+          def: "业务组合是企业拥有的业务与产品的集合；BCG 矩阵用“市场增长率”和“相对市场份额”把战略业务单位（SBU）分为四类。",
+          detail: "明星（stars）：高增长、高份额，需持续投入；现金牛（cash cows）：低增长、高份额，产生现金支持其他业务；问号（question marks）：高增长、低份额，需决定“加大投入还是退出”；瘦狗（dogs）：低增长、低份额，考虑收缩或剥离。",
+          example: "Woolworths 的实体超市是现金牛；线上/健康/金融新业务更像问号；增长快且领先的品类是明星。",
+          trap: "判断只看两个轴：增长率高 + 份额低 = 问号，不是明星。矩阵只是简化工具，不能忽略业务间协同。"
+        },
+        {
+          en: "Growth Strategies (Ansoff Matrix)", zh: "增长战略（安索夫矩阵）", star: 2,
+          def: "市场渗透、市场开发、产品开发、多元化——按“产品新旧 × 市场新旧”划分的四种增长路径。",
+          detail: "现有产品 + 现有市场 = 市场渗透（促销、提频次、抢份额）；现有产品 + 新市场 = 市场开发（新城市/新国家/新人群）；新产品 + 现有市场 = 产品开发；新产品 + 新市场 = 多元化（风险最高）。",
+          example: "一家墨尔本咖啡店：会员折扣（渗透）、在悉尼开店（市场开发）、卖自家咖啡豆（产品开发）、收购烘焙厂（多元化）。",
+          trap: "“向现有顾客卖新产品”是产品开发，不是多元化；多元化必须“产品新 + 市场新”。"
+        },
+        {
+          en: "Marketing Mix (4Ps / 7Ps)", zh: "营销组合（4P / 7P）", star: 1,
+          def: "产品（Product）、价格（Price）、渠道（Place）、促销（Promotion）；服务场景扩展为 7P，增加人员（People）、流程（Process）、有形展示（Physical evidence）。",
+          detail: "4P 必须与目标市场与定位一致，并且彼此一致：高端定位不能配低价折扣与杂乱的渠道。组合是“执行层”，前面必须有 STP。",
+          example: "Aesop 的高端定位：极简包装、不打折、门店体验、教育式传播，四者互相支撑。",
+          trap: "4P 不是四个独立决定，而是“一套相互强化的选择”。案例题常问“哪个 P 与定位不一致”。"
+        },
+        {
+          en: "Marketing ROI", zh: "营销投资回报", star: 2,
+          def: "营销活动带来的净利润与营销投资之比，用来衡量营销支出的效率。",
+          detail: "营销问责（marketing accountability）要求把营销从“花钱部门”变成“可衡量投资”。但只看短期 ROI 会牺牲品牌资产，因此要兼顾短期销售与长期顾客资产。",
+          example: "用增量利润（而非总销售额）除以活动成本，剔除“本来就会买”的那部分，才是更真实的 ROI。",
+          trap: "把“销售额增长”直接当 ROI。ROI 的分子是利润/增量利润，分母是投资。"
+        }
+      ],
+      hard: [
+        {
+          q: "难点 1：BCG 矩阵的“相对市场份额”怎么判断？",
+          why: "教材用的是“相对于最大竞争者的份额”，不是绝对市场份额。很多题只给“市场份额 20%”，没给竞争者，就无法判断是明星还是问号。",
+          fix: "先看增长率高低，再看相对份额是否大于 1（即你是不是市场领导者）。领导者 + 高增长 = 明星；领导者 + 低增长 = 现金牛；非领导者 + 高增长 = 问号；非领导者 + 低增长 = 瘦狗。",
+          sentence: {
+            en: "The business portfolio is the collection of businesses and products that make up the company.",
+            zh: "业务组合是构成公司的业务与产品的集合。",
+            note: "portfolio 本意“投资组合”，这里指“业务组合”；make up 是“构成”。"
+          }
+        },
+        {
+          q: "难点 2：使命、愿景、目标，三层别写反",
+          why: "三个词都能翻成“我们要做什么”，但层级不同：使命是存在理由，愿景是未来图景，目标是可衡量的结果。案例题常要求“写一句使命”，写成口号或 KPI 都会失分。",
+          fix: "模板：使命 = 我们为【谁】提供【什么价值】，因为【为什么重要】；愿景 = 到【时间】成为【什么样】；目标 = 在【时间】把【指标】从 A 提到 B。"
+        }
+      ],
+      quiz: [
+        { q: "公司层战略规划的第一步是：", opts: ["设计业务组合", "定义使命", "设定营销组合", "衡量营销 ROI"], a: 1, why: "四步顺序：定义使命 → 设定目标 → 设计组合 → 规划职能战略。" },
+        { q: "某业务市场增长率为 12%（高），相对市场份额为 0.6（低于最大竞争者）。它在 BCG 矩阵中属于：", opts: ["明星", "现金牛", "问号", "瘦狗"], a: 2, why: "高增长 + 低相对份额 = 问号；需要决定加大投入还是退出。" },
+        { q: "一家酸奶品牌在现有市场向现有顾客推出新口味。这属于：", opts: ["市场渗透", "市场开发", "产品开发", "多元化"], a: 2, why: "新产品 + 现有市场 = 产品开发。" },
+        { q: "下列哪项最像“市场导向”的使命陈述？", opts: ["我们生产并销售电钻", "我们帮助人们把家变成想要的样子", "我们要成为全球第一", "我们要把利润率提高 10%"], a: 1, why: "市场导向强调顾客需要与价值，而不是产品本身。" },
+        { q: "营销 ROI 的分子应该是：", opts: ["活动带来的总销售额", "活动带来的增量利润", "广告投放次数", "市场份额"], a: 1, why: "ROI 关注利润与投资的比较；用增量利润更准确。" }
+      ],
+      summary: [
+        { k: "公司战略四步", v: "使命 → 目标 → 业务组合 → 职能战略。" },
+        { k: "BCG", v: "明星（投）、现金牛（收）、问号（抉择）、瘦狗（撤）。" },
+        { k: "增长四条路", v: "渗透、市场开发、产品开发、多元化（风险递增）。" },
+        { k: "落地", v: "STP 定方向，4P/7P 执行，ROI 做问责。" }
+      ],
+      checklist: [
+        "我能按顺序说出公司战略规划四步。",
+        "我能用两个维度判断 BCG 四类业务。",
+        "我能区分安索夫矩阵的四种增长战略。",
+        "我能解释 4P 之间为什么要“互相一致”。"
+      ]
+    },
+    {
+      n: 3,
+      part: 2,
+      en: "The Marketplace and Customers: Analysing the Environment",
+      zh: "市场与顾客：分析营销环境",
+      pages: "教材第 66–97 页",
+      minutes: 40,
+      star: 2,
+      bigQ: "哪些力量在营销者控制之外，却决定营销的成败？",
+      oneLine: "微观环境是“身边的人”，宏观环境是“时代的风”；营销者要监测、回应，而不是假装看不见。",
+      objectives: [
+        { en: "Describe the environmental forces affecting the company's ability to serve customers.", zh: "描述影响企业服务顾客能力的各种环境力量。" },
+        { en: "Explain how demographic and economic changes affect marketing decisions.", zh: "解释人口与经济环境变化如何影响营销决策。" },
+        { en: "Explain the natural, technological, political and cultural environments.", zh: "解释自然、技术、政治与社会、文化环境的影响。" },
+        { en: "Discuss how companies can react to the marketing environment.", zh: "讨论企业可以如何回应营销环境（主动 vs 被动）。" }
+      ],
+      concepts: [
+        {
+          en: "Microenvironment", zh: "微观环境", star: 2,
+          def: "紧邻企业、直接影响其服务顾客能力的参与者：企业自身、供应商、营销中介、竞争者、公众、顾客。",
+          detail: "微观环境是“可影响、可合作、可竞争”的具体对象。供应商决定成本与质量；营销中介（经销商、物流、广告公司）决定触达；公众（媒体、政府、社区）影响声誉。",
+          example: "澳洲咖啡店的微观环境：咖啡豆供应商、外卖平台、商场物业、隔壁连锁、Local Council、周边上班族。",
+          trap: "把“顾客”只放在宏观环境里。顾客既在微观（具体目标市场），也受宏观（收入、文化）影响。"
+        },
+        {
+          en: "Macroenvironment", zh: "宏观环境", star: 2,
+          def: "影响整个市场的大范围力量：人口、经济、自然、技术、政治与社会、文化。",
+          detail: "宏观力量通常不可控，但可以被监测与预判。分析框架常用 PESTLE（政治、经济、社会、技术、环境、法律），本教材归纳为六类。",
+          example: "澳洲人口老龄化 + 生活成本上升 + 环保法规趋严，同时影响养老、零售与包装行业。",
+          trap: "把宏观环境写成“竞争对手分析”。竞争者属于微观环境。"
+        },
+        {
+          en: "Demographic Environment", zh: "人口环境", star: 2,
+          def: "人口规模、密度、年龄结构、性别、种族、职业、家庭结构、教育水平等的变化。",
+          detail: "人口是最先被监测的变量：出生率、老龄化、家庭小型化、移民与多元文化、代际差异（Boomers、X、Y、Z）。代际不是“年龄标签”，而是共享重大历史事件的群体。",
+          example: "澳洲的多元文化市场：针对华人、印度裔、越南裔社区的媒体、品类与门店布局。",
+          trap: "把“千禧一代”只当年龄，不当“共享经历形成的价值观”。"
+        },
+        {
+          en: "Economic Environment", zh: "经济环境", star: 2,
+          def: "影响消费者购买力与支出模式的因素：收入水平与分布、储蓄、债务、通胀、利率、汇率。",
+          detail: "营销要看“可支配收入”与“ discretionary income（可自由支配收入）”。经济下行时，消费者会“降级但不将就”：转向自有品牌、折扣店、小包装。",
+          example: "生活成本上升时，Coles/Woolworths 的自有品牌与 Aldi 的渗透率上升。",
+          trap: "只看“平均收入”，忽略收入分布与人群差异。"
+        },
+        {
+          en: "Natural Environment", zh: "自然环境", star: 1,
+          def: "营销者需要的自然资源，以及受营销活动影响的生态环境。",
+          detail: "关注资源稀缺、污染、能源成本、气候政策与消费者环保意识。机会在于可持续产品与循环设计，风险在于“漂绿”（greenwashing）。",
+          example: "澳洲超市逐步淘汰一次性塑料袋，既是法规要求，也是价值主张。",
+          trap: "把“环保”只当成本；教材强调它同时是机会与风险。"
+        },
+        {
+          en: "Technological Environment", zh: "技术环境", star: 2,
+          def: "创造新产品、新流程、新商业模式，也摧毁旧行业的技术力量。",
+          detail: "技术改变的不只是产品，还有渠道、传播、定价与数据能力。AI、移动支付、社交电商、自动化都在重塑营销。",
+          example: "Afterpay/CBA 的分期支付改变了年轻消费者的购买决策；AI 客服改变服务成本结构。",
+          trap: "只把技术当“工具”，忽略它对商业模式的颠覆。"
+        },
+        {
+          en: "Political, Social and Cultural Environment", zh: "政治社会与文化环境", star: 3,
+          def: "法律、政府机构、压力团体，以及社会的价值观、亚文化、代际态度与生活方式。",
+          detail: "文化价值观有“持久性”与“次要价值会变化”两层。营销者要区分核心价值（难改）与次要价值（可引导）。政治法律环境包括消费者法、隐私法、广告监管。",
+          example: "澳洲对赌博广告、垃圾食品广告、原住民文化表达的监管，直接改变创意与投放策略。",
+          trap: "把文化当成“刻板印象”。文化分析要看价值、仪式、符号、语言与亚文化。"
+        },
+        {
+          en: "Responding to the Environment", zh: "回应环境：被动 vs 主动", star: 2,
+          def: "企业可以被动适应环境变化，也可以主动采取行动去影响环境（游说、公关、创新）。",
+          detail: "被动回应是“看到变化再调整”；主动回应是“预测变化、塑造规则、教育市场”。两种都不是错，关键是与企业能力、风险承受度匹配。",
+          example: "特斯拉主动推动充电标准与政策；传统车企更多是被动跟随。",
+          trap: "认为“环境不可控=只能被动”。教材鼓励“环境管理（environmental management）”。"
+        }
+      ],
+      hard: [
+        {
+          q: "难点 1：微观 vs 宏观，边界在哪？",
+          why: "两类环境都“影响企业”，但微观是具体、可互动的参与者，宏观是广泛的、难以改变的力量。考试常给一堆主体让分类，比如“媒体”“供应商”“利率”“老龄化”。",
+          fix: "用“能不能点名、能不能谈判”判断：能点名且能合作/竞争的，是微观；只能监测与适应的，是宏观。媒体既是公众（微观），其背后的舆论趋势又是文化（宏观）。",
+          sentence: {
+            en: "The marketing environment consists of the actors and forces outside marketing that affect marketing management's ability to build and maintain successful relationships with target customers.",
+            zh: "营销环境由营销之外的参与者与力量构成，它们影响营销管理者建立并维持与目标顾客成功关系的能力。",
+            note: "actors 是“参与者”（可点名），forces 是“力量”（趋势性）；build and maintain 是“建立并维持”。"
+          }
+        },
+        {
+          q: "难点 2：人口细分为什么会“翻车”？",
+          why: "把代际、性别、族裔当成固定标签，容易落入刻板印象；同一代人内部差异可能大于代际差异。",
+          fix: "人口变量只用来“描述”，不要单独用来“解释”。真正的洞察要叠加心理与行为变量：他们重视什么、如何购买、在什么场景下购买。"
+        }
+      ],
+      quiz: [
+        { q: "下列哪一项属于微观环境？", opts: ["利率上升", "供应商交货延迟", "人口老龄化", "环保法规趋严"], a: 1, why: "供应商是具体参与者，属于微观环境；其余为宏观力量。" },
+        { q: "澳洲人口老龄化对营销最直接的影响是：", opts: ["年轻人不再消费", "养老服务、健康与保险需求上升", "所有产品必须降价", "广告只能投电视"], a: 1, why: "人口结构变化改变需求结构，创造银发经济机会。" },
+        { q: "生活成本上升时，消费者转向超市自有品牌，这体现：", opts: ["文化价值观改变", "经济环境影响购买力与支出模式", "技术颠覆", "渠道冲突"], a: 1, why: "通胀与收入压力改变支出模式，属于经济环境。" },
+        { q: "企业主动游说政府制定有利于自己的行业标准，属于：", opts: ["被动适应环境", "主动回应/管理环境", "营销近视症", "市场细分"], a: 1, why: "环境管理（environmental management）是主动影响环境。" },
+        { q: "“漂绿”（greenwashing）指的是：", opts: ["企业真正实现碳中和", "企业夸大或虚假宣传环保主张", "政府征收碳税", "消费者抵制环保产品"], a: 1, why: "漂绿是虚假或夸大的环保宣传，属于自然/社会环境中的风险。" }
+      ],
+      summary: [
+        { k: "微观", v: "企业、供应商、中介、竞争者、公众、顾客。" },
+        { k: "宏观", v: "人口、经济、自然、技术、政治社会、文化。" },
+        { k: "方法", v: "监测 → 判断机会/威胁 → 被动适应或主动管理。" },
+        { k: "提醒", v: "人口变量用于描述，洞察要叠加心理与行为。" }
+      ],
+      checklist: [
+        "我能把六个微观参与者说全。",
+        "我能把六类宏观力量说全，并各举一例。",
+        "我能区分被动适应与主动管理环境。",
+        "我能解释为什么“代际标签”不能单独用来做细分。"
+      ]
+    },
+    {
+      n: 4,
+      part: 2,
+      en: "Marketing Analytics and Artificial Intelligence: Gaining Customer Insights",
+      zh: "营销分析与人工智能：获取顾客洞察",
+      pages: "教材第 98–133 页",
+      minutes: 45,
+      star: 3,
+      bigQ: "数据那么多，营销者到底怎样把它变成“可行动的洞察”？",
+      oneLine: "从数据到洞察，中间隔着“研究设计”与“分析判断”；工具越强，越需要问对问题。",
+      objectives: [
+        { en: "Explain the importance of information in gaining customer insights.", zh: "说明信息在获取顾客洞察中的重要性。" },
+        { en: "Define the marketing information system and discuss its parts.", zh: "定义营销信息系统（MIS）并说明其组成部分。" },
+        { en: "Outline the marketing research process.", zh: "概述营销研究过程的步骤。" },
+        { en: "Discuss primary and secondary data, and research approaches.", zh: "讨论一手/二手数据，以及观察、调查、实验等研究方法。" },
+        { en: "Explain CRM and the ethics of marketing research.", zh: "解释顾客关系管理，以及营销研究中的伦理与隐私问题。" }
+      ],
+      concepts: [
+        {
+          en: "Big Data", zh: "大数据", star: 1,
+          def: "规模巨大、产生速度快、类型多样，超出常规工具处理能力的数据集合。",
+          detail: "大数据的价值不在“大”，而在“可连接”：交易、浏览、位置、社交、客服记录连起来，才能形成顾客画像。但数据多不等于洞察多，噪声与偏差也会被放大。",
+          example: "超市会员卡记录 + 线上浏览 + 天气数据，可以预测某类商品的需求。",
+          trap: "把“数据量”当“洞察质量”。"
+        },
+        {
+          en: "Marketing Information System (MIS)", zh: "营销信息系统", star: 2,
+          def: "由人员、设备和程序组成，用于评估信息需求、开发信息、帮助决策者分析并使用信息的系统。",
+          detail: "三部分：评估管理者信息需求 → 开发信息（内部数据、竞争情报、营销研究）→ 帮助分析与分发。MIS 的目标不是“收集最多数据”，而是“在对的时间把对的信息给对的人”。",
+          example: "银行的 CRM + 交易数据 + 客服记录，构成其营销信息系统。",
+          trap: "MIS ≠ 营销研究。研究是 MIS 的一个信息来源。"
+        },
+        {
+          en: "Marketing Analytics & AI", zh: "营销分析与人工智能", star: 2,
+          def: "用统计、模型与机器学习从数据中发现模式、预测行为、支持决策；AI 进一步用于自动化与个性化。",
+          detail: "分析层次：描述性（发生了什么）→ 诊断性（为什么）→ 预测性（会怎样）→ 规范性（该怎么做）。AI 擅长模式识别与规模化，但需要人来定义问题、校验偏差、承担伦理责任。",
+          example: "电商的推荐系统、流失预测、动态定价，都是营销分析的应用。",
+          trap: "认为 AI 可以“自动产生洞察”。问题定义与因果判断仍要靠人。"
+        },
+        {
+          en: "Marketing Research Process", zh: "营销研究过程", star: 3,
+          def: "定义问题与研究目标 → 制定研究计划 → 实施研究 → 分析与解释结果 → 报告并支持决策。",
+          detail: "第一步最关键：问题定义错了，后面全错。研究设计要选数据来源（一手/二手）、方法（观察/调查/实验）、抽样与接触方式。",
+          example: "想提高复购：问题不是“顾客喜不喜欢我们”，而是“哪些触点导致首次购买后不再回来”。",
+          trap: "跳过“定义问题”直接发问卷，是学生作业最常见的失分点。"
+        },
+        {
+          en: "Secondary vs Primary Data", zh: "二手数据与一手数据", star: 2,
+          def: "二手数据是已存在、为其他目的收集的数据；一手数据是为当前研究专门收集的数据。",
+          detail: "二手数据快、便宜，但可能过时、口径不一致；一手数据更贴合问题，但贵、慢。研究通常先二手，再一手。",
+          example: "ABS 人口普查数据（二手）+ 自己做的 20 人深访（一手）。",
+          trap: "把“公司内部数据”一律当一手。内部数据对本次研究而言仍是二手。"
+        },
+        {
+          en: "Research Approaches & Sampling", zh: "研究方法与抽样", star: 3,
+          def: "观察法、调查法、实验法；样本是从总体中选出、用于代表总体的子集。",
+          detail: "观察看行为，调查看自述，实验看因果。抽样要关注：概率/非概率、样本量、抽样误差与非抽样误差。问卷设计要避免引导性问题。",
+          example: "A/B 测试两种货架陈列（实验）；商场客流摄像（观察）；会员问卷（调查）。",
+          trap: "样本大 ≠ 有代表性。非概率样本再大也可能有偏。"
+        },
+        {
+          en: "Customer Relationship Management (CRM)", zh: "顾客关系管理", star: 2,
+          def: "通过管理顾客信息与互动，最大化顾客忠诚与价值的管理过程。",
+          detail: "CRM 把交易数据、服务记录、互动历史整合为“单一顾客视图”，用于细分、个性化与留存。它既是技术系统，也是组织能力。",
+          example: "航空公司的常旅客系统：里程、舱位、投诉、偏好整合，用于差异化服务。",
+          trap: "把 CRM 只当软件。没有流程与组织配合，CRM 只是通讯录。"
+        },
+        {
+          en: "Research Ethics & Privacy", zh: "研究伦理与隐私", star: 2,
+          def: "研究者在收集、使用、存储数据时应遵守的伦理与法律要求：知情同意、最小必要、安全、透明。",
+          detail: "澳洲《隐私法》与 Australian Privacy Principles 规定了收集、使用、披露、安全与访问的规则。伦理问题包括：诱导、欺骗、侵犯隐私、弱势群体保护。",
+          example: "App 收集位置数据必须说明用途，并提供合理选择。",
+          trap: "认为“用户同意了就可以随便用”。同意要具体、知情、可撤回。"
+        }
+      ],
+      hard: [
+        {
+          q: "难点 1：一手/二手、定性/定量，四个格子别混",
+          why: "这是研究方法题的基础分类，但同学常把“访谈”当定量、“问卷”当定性。",
+          fix: "先问“数据是不是为这次研究专门收集的” → 一手/二手；再问“数字还是文字” → 定量/定性。深访、焦点小组是定性一手；问卷、实验是定量一手；行业报告、ABS 数据是二手。",
+          sentence: {
+            en: "Marketing research is the systematic design, collection, analysis and reporting of data relevant to a specific marketing situation facing an organisation.",
+            zh: "营销研究是针对组织面临的特定营销情境，系统地进行数据设计、收集、分析与报告。",
+            note: "systematic 强调“有方法、有步骤”；relevant to 是“与……相关”。"
+          }
+        },
+        {
+          q: "难点 2：抽样误差 vs 非抽样误差",
+          why: "两个都叫“误差”，但来源不同：前者是“只测了一部分人”造成的，后者是“测量过程本身”造成的。",
+          fix: "抽样误差：样本统计量与总体真值的差，样本越大越小；非抽样误差：问卷设计、访问员、无应答、录入、作弊等，样本再大也不会消失。"
+        }
+      ],
+      quiz: [
+        { q: "营销研究过程的第一步是：", opts: ["设计问卷", "定义问题与研究目标", "收集数据", "写报告"], a: 1, why: "问题定义决定研究设计；定义错了后面全错。" },
+        { q: "下列哪项属于一手数据？", opts: ["ABS 人口普查数据", "行业报告", "为本次研究做的焦点小组", "公司去年的销售报表"], a: 2, why: "焦点小组是为当前研究专门收集的，属于一手定性数据。" },
+        { q: "A/B 测试两种价格对销量的影响，属于：", opts: ["观察法", "调查法", "实验法", "案例法"], a: 2, why: "实验法通过操纵变量来检验因果关系。" },
+        { q: "“样本越大，非抽样误差越小”这句话：", opts: ["正确", "错误，非抽样误差与样本量无直接关系", "只在概率抽样中正确", "只适用于定量研究"], a: 1, why: "非抽样误差来自测量与执行过程，样本量再大也可能存在。" },
+        { q: "CRM 的核心是：", opts: ["只买一套软件", "整合顾客信息以提升忠诚与价值", "尽可能多收集数据", "替代营销研究"], a: 1, why: "CRM 是管理顾客信息与互动、提升忠诚与价值的过程，不只是技术。" }
+      ],
+      summary: [
+        { k: "MIS", v: "评估需求 → 开发信息 → 分析分发。" },
+        { k: "研究五步", v: "定义问题 → 设计 → 实施 → 分析 → 报告。" },
+        { k: "数据", v: "先二手后一手；定性懂原因，定量测大小。" },
+        { k: "底线", v: "知情同意、最小必要、安全透明。" }
+      ],
+      checklist: [
+        "我能按顺序说出营销研究五步。",
+        "我能把一手/二手 × 定性/定量分成四格并举例。",
+        "我能解释抽样误差与非抽样误差的区别。",
+        "我能说出 CRM 的三个作用。"
+      ]
+    },
+    {
+      n: 5,
+      part: 2,
+      en: "Buyer Behaviour: Understanding Consumer and Business Buyers",
+      zh: "购买行为：理解消费者与企业购买者",
+      pages: "教材第 134–170 页",
+      minutes: 50,
+      star: 3,
+      bigQ: "顾客为什么买？从“想要”到“下单”之间发生了什么？",
+      oneLine: "消费者不是被广告直接推动的：文化、社会、个人、心理四层因素穿过“黑箱”，才变成购买反应。",
+      objectives: [
+        { en: "Identify the consumer market and the main factors influencing consumer buyer behaviour.", zh: "识别消费者市场及影响消费者购买行为的主要因素。" },
+        { en: "Identify and discuss the stages in the buyer decision process.", zh: "识别并讨论购买决策过程的各个阶段。" },
+        { en: "Describe the adoption and diffusion process for new products.", zh: "描述新产品的采用与扩散过程。" },
+        { en: "Describe business markets and business buyer behaviour.", zh: "描述企业市场与企业购买行为。" }
+      ],
+      concepts: [
+        {
+          en: "Consumer Buyer Behaviour Model", zh: "消费者购买行为模型（黑箱）", star: 2,
+          def: "外部刺激（营销 4P + 环境力量）进入购买者的“黑箱”，经过购买者特征与决策过程，产生购买反应。",
+          detail: "黑箱里有两部分：购买者特征（文化、社会、个人、心理）与购买决策过程（问题识别→信息搜寻→方案评估→购买→购后）。营销者能观察刺激与反应，却看不见黑箱，所以要用研究去推断。",
+          example: "同一则咖啡广告，对赶时间的上班族与注重健康的健身者产生完全不同的反应。",
+          trap: "把“黑箱”当成不可研究。它是研究的核心对象。"
+        },
+        {
+          en: "Cultural, Social and Personal Factors", zh: "文化、社会与个人因素", star: 3,
+          def: "文化（价值观、亚文化、社会阶层）、社会（参照群体、家庭、角色与地位）、个人（年龄、职业、经济状况、生活方式、人格）。",
+          detail: "文化是最深层、最难改的；亚文化（族裔、宗教、地区）常是细分入口；社会阶层影响品味与消费习惯；参照群体提供规范与比较；家庭是很多品类的决策单位。",
+          example: "澳洲的咖啡文化、亚洲家庭的“一起吃饭”习惯，都会改变品类与渠道选择。",
+          trap: "只列因素不解释“怎么影响”。答题要写“通过什么机制影响什么决策”。"
+        },
+        {
+          en: "Psychological Factors: Motivation, Perception, Learning", zh: "心理因素：动机、感知、学习", star: 3,
+          def: "动机（足够强的需要）、感知（选择、扭曲、保留）、学习（经验带来的行为变化）、信念与态度。",
+          detail: "感知有三个偏差：选择性注意（只看想看的）、选择性扭曲（把信息解释成自己想要的）、选择性保留（只记住支持自己态度的）。学习通过驱力、线索、反应、强化发生。",
+          example: "同一款车：有人只看到安全，有人只看到面子——这就是选择性扭曲。",
+          trap: "把“感知”当“感觉”。感知是解释与组织信息的过程。"
+        },
+        {
+          en: "Maslow's Hierarchy of Needs", zh: "马斯洛需求层次", star: 2,
+          def: "生理 → 安全 → 社会（归属）→ 尊重 → 自我实现，低层满足后高层才成为动机。",
+          detail: "营销用它判断“产品在卖哪一层”：保险卖安全，社交产品卖归属，奢侈品卖尊重，教育/兴趣卖自我实现。它不是严格科学定律，但是好用的沟通框架。",
+          example: "健身：减肥（生理/安全）、社交（归属）、身材认同（尊重）、自我突破（自我实现）可以同时存在。",
+          trap: "认为“必须完全满足低层才会出现高层”。现实中多层并存。"
+        },
+        {
+          en: "Buyer Decision Process", zh: "购买决策过程（五阶段）", star: 2,
+          def: "问题识别 → 信息搜寻 → 方案评估 → 购买决策 → 购后行为。",
+          detail: "五阶段是逻辑模型，不是所有人每次都走全。购后行为包括满意/不满意、认知失调（cognitive dissonance）与再购买。信息源分个人、商业、公共、经验四类。",
+          example: "买 laptop：发现旧电脑卡（问题）→ 看测评/问朋友（搜寻）→ 比较性能价格（评估）→ 下单（购买）→ 用后评价（购后）。",
+          trap: "把“购买”当终点。购后满意与口碑才是复购的起点。"
+        },
+        {
+          en: "Adoption & Diffusion", zh: "新产品的采用与扩散", star: 2,
+          def: "采用过程：知晓 → 兴趣 → 评价 → 试用 → 采用；采用者分创新者、早期采用者、早期大众、后期大众、滞后者。",
+          detail: "扩散速度受五个产品特征影响：相对优势、兼容性、复杂性、可分割性（可试用）、可沟通性。",
+          example: "iPhone 的相对优势高、可试用（门店）、可沟通（可见），扩散快；复杂 B2B 软件扩散慢。",
+          trap: "把“早期采用者”与“创新者”混为一谈。创新者更冒险，早期采用者更像意见领袖。"
+        },
+        {
+          en: "Business Markets & B2B Buying", zh: "企业市场与企业购买", star: 3,
+          def: "企业市场由购买产品/服务用于生产、转售或再销售的组织构成；其需求是“派生需求”。",
+          detail: "B2B 特点：购买者少、量大、地理集中、派生需求、需求弹性小且波动大、专业采购、多人决策（buying centre）、租赁/直销常见。购买类型：直接重购、修正重购、新任务。",
+          example: "一家烘焙连锁采购面粉：价格由小麦与汇率决定（派生+波动），采购由厨师、财务、门店经理共同决定（buying centre）。",
+          trap: "用消费者行为逻辑分析 B2B。B2B 更理性、更多人、更长期。"
+        }
+      ],
+      hard: [
+        {
+          q: "难点 1：消费者“黑箱”里到底有什么？",
+          why: "教材模型看起来简单，但答题时容易只写“心理因素”，漏掉“决策过程”。黑箱 = 购买者特征 + 决策过程，两者共同把刺激转成反应。",
+          fix: "画两栏：左边“谁”（文化/社会/个人/心理），右边“怎么决定”（五阶段）。任何案例题，先判断是“谁的影响”还是“哪一阶段”的问题。",
+          sentence: {
+            en: "Consumer buyer behaviour refers to the buying behaviour of final consumers — individuals and households that buy goods and services for personal consumption.",
+            zh: "消费者购买行为指最终消费者的购买行为——为个人消费而购买产品与服务的个人与家庭。",
+            note: "final consumers 是“最终消费者”；personal consumption 是“个人消费”，区别于企业购买。"
+          }
+        },
+        {
+          q: "难点 2：派生需求、需求波动、弹性小，为什么同时出现？",
+          why: "三个特征看似矛盾：既然需求由下游决定（派生），为什么弹性又小？因为短期合同与生产计划锁定，价格变了也不能立刻改采购量。",
+          fix: "记链条：下游消费 → 上游需求（派生）→ 投资品波动更大（加速效应）→ 短期合同锁定（弹性小）。案例里看到“原材料涨价但订单不能停”，就是这三者共同作用。"
+        }
+      ],
+      quiz: [
+        { q: "消费者购买决策过程的正确顺序是：", opts: ["信息搜寻 → 问题识别 → 评估 → 购买 → 购后", "问题识别 → 信息搜寻 → 方案评估 → 购买 → 购后行为", "评估 → 搜寻 → 识别 → 购买 → 购后", "识别 → 购买 → 评估 → 搜寻"], a: 1, why: "五阶段：问题识别、信息搜寻、方案评估、购买决策、购后行为。" },
+        { q: "消费者只注意到符合自己观点的信息，这属于：", opts: ["选择性注意", "选择性扭曲", "选择性保留", "认知失调"], a: 0, why: "选择性注意是“过滤掉不相关/不符合的信息”。" },
+        { q: "企业购买面粉的需求被称为“派生需求”，因为：", opts: ["企业自己想吃面包", "需求来自下游消费者对面包的需求", "面粉价格固定", "采购流程复杂"], a: 1, why: "B2B 需求由最终消费者需求派生。" },
+        { q: "下列哪项会加快新产品的扩散？", opts: ["产品复杂难用", "与现有习惯不兼容", "可试用且效果可见", "价格高且不可分割"], a: 2, why: "可分割性（可试用）与可沟通性会加快采用。" },
+        { q: "“直接重购”指的是：", opts: ["第一次购买全新产品", "按惯例再次购买相同规格的产品", "修改规格后再买", "从新供应商采购"], a: 1, why: "直接重购是 routine 的重复购买；修正重购会改规格/供应商；新任务是首次购买。" }
+      ],
+      summary: [
+        { k: "黑箱", v: "刺激 → 购买者特征 + 决策过程 → 反应。" },
+        { k: "四层因素", v: "文化、社会、个人、心理。" },
+        { k: "五阶段", v: "识别、搜寻、评估、购买、购后。" },
+        { k: "B2B", v: "派生需求、多人决策、三种购买情境。" }
+      ],
+      checklist: [
+        "我能画出消费者黑箱模型并解释两边。",
+        "我能说出感知的三个偏差并举例。",
+        "我能按顺序说出购买决策五阶段。",
+        "我能解释 B2B 与 B2C 的三个关键差异。"
+      ]
+    }
+  ]
+};
+
+/* 第 6–10 章 */
+DATA.chapters.push(
+  {
+    n: 6,
+    part: 3,
+    en: "Customer-Driven Marketing Strategy: Creating Value for Target Customers",
+    zh: "顾客驱动营销战略：为目标顾客创造价值",
+    pages: "教材第 172–201 页",
+    minutes: 45,
+    star: 2,
+    bigQ: "市场那么大，企业凭什么决定“服务谁、不服务谁”？",
+    oneLine: "STP 是营销的“瞄准镜”：先分割市场，再选择目标，最后在顾客心里占一个位置。",
+    objectives: [
+      { en: "Define the main steps in designing a customer-driven marketing strategy.", zh: "定义顾客驱动营销战略的主要步骤：细分、目标、差异化、定位。" },
+      { en: "List and discuss the main bases for segmenting consumer and business markets.", zh: "列出并讨论消费者与企业市场细分的主要依据。" },
+      { en: "Explain how companies identify attractive segments and choose a targeting strategy.", zh: "解释企业如何评估吸引力的细分市场并选择目标市场战略。" },
+      { en: "Discuss differentiation and positioning, and how to communicate the position.", zh: "讨论差异化与定位，以及如何传播所选定位。" }
+    ],
+    concepts: [
+      {
+        en: "STP: Segmentation, Targeting, Positioning", zh: "STP：细分、目标、定位", star: 1,
+        def: "把市场分成有意义的人群（细分），选择要服务的人群（目标），并在目标顾客心中建立独特位置（定位）。",
+        detail: "顺序不能反：先分割，再选择，再定位。定位之前还要做差异化（differentiation）——找出与竞争者不同的价值点。STP 的产出是“目标市场 + 价值主张”，它决定 4P 怎么配。",
+        example: "一家澳洲防晒品牌：按肤质/场景细分 → 选择户外运动人群 → 定位“最强防水、不油腻”。",
+        trap: "把“定位”理解为“定价格”或“定高端”。定位是“在顾客心智中的位置”。"
+      },
+      {
+        en: "Segmentation Bases", zh: "市场细分的依据", star: 2,
+        def: "地理、人口、心理、行为四大类变量；企业市场还常用行业、规模、地点、采购方式等。",
+        detail: "地理（国家/城市/气候）、人口（年龄/收入/家庭/教育）、心理（生活方式/价值观/人格）、行为（使用场合/频率/忠诚/追求的利益）。单一变量简单但粗糙，多变量更精准但成本高。",
+        example: "Mecca 按“美妆参与度 + 消费能力 + 城市”细分；Bunnings 按“DIY 熟练度 + 项目类型”细分。",
+        trap: "把“人口细分”当“心理细分”。年龄是人口，生活方式是心理。"
+      },
+      {
+        en: "Requirements for Effective Segmentation", zh: "有效细分的标准", star: 2,
+        def: "可衡量（measurable）、可进入（accessible）、足够大（substantial）、可区分（differentiable）、可行动（actionable）。",
+        detail: "五个标准缺一不可：测不出规模就无法评估；触达不到就无法服务；太小不划算；与其他群体无差异就没必要分开；企业没能力/资源回应就不可行动。",
+        example: "“住在新加坡、养猫、年收入 20 万澳元、只买有机粮”的人群可能可衡量，但规模太小，不 substantial。",
+        trap: "只背五个词，不会用案例判断“缺了哪一条”。"
+      },
+      {
+        en: "Targeting Strategies", zh: "目标市场战略", star: 2,
+        def: "无差异（大众）营销、差异化（多细分）营销、集中（利基）营销、微观营销（本地/个人）。",
+        detail: "无差异：一套方案打全场，省成本但易被蚕食；差异化：多个细分多套方案，覆盖广但成本高；集中：押注一个利基，专业但风险集中；微观：本地化/个性化，贴近但规模化难。",
+        example: "Toyota 用多品牌/多车型做差异化覆盖；Aesop 集中服务高端护肤人群；独立咖啡店做本地微观营销。",
+        trap: "认为“差异化一定优于集中”。资源、竞争、风险都会改变最优选择。"
+      },
+      {
+        en: "Differentiation & Value Proposition", zh: "差异化与价值主张", star: 3,
+        def: "差异化是提供比竞争者更有价值的独特利益；价值主张是承诺给目标顾客的完整利益组合。",
+        detail: "差异化来源：产品、服务、渠道、人员、形象。要避免“为差异而差异”——差异必须是顾客在意、可感知、可支付、难模仿的。价值主张要回答：为谁、提供什么、为什么比替代方案好。",
+        example: "Bunnings 的差异化不是“最便宜”，而是“最低价承诺 + 最全品类 + 员工专业 + 社区 sausage sizzle”。",
+        trap: "把“特点（feature）”当“利益（benefit）”。顾客买的是利益。"
+      },
+      {
+        en: "Positioning & Positioning Statement", zh: "定位与定位陈述", star: 3,
+        def: "定位是相对于竞争者在目标顾客心中占据的独特位置；定位陈述用一句话概括“为谁、什么品类、什么独特利益、为什么相信”。",
+        detail: "定位陈述模板：For【目标顾客】who【需要/场景】，【品牌】is the【品类】that【独特利益】，because【支持理由】。定位要简单、可信、可持续、与 4P 一致。",
+        example: "For 忙碌的城市通勤者 who 想喝好咖啡但没时间，McCafé is the 快捷咖啡 that 在排队时也能拿到稳定品质，because 门店密度高、流程标准化。",
+        trap: "定位陈述写成广告口号。它内部使用，必须包含竞争参照与支持理由。"
+      },
+      {
+        en: "Positioning Maps & Responsible Targeting", zh: "定位图与负责任的 targeting", star: 2,
+        def: "定位图用两个关键属性画出品牌与竞争者的相对位置；负责任的 targeting 要避免利用弱势群体或推广有害产品。",
+        detail: "定位图的轴必须是顾客真正在意、且能感知差异的属性（如价格 vs 品质）。空位不一定是机会，可能是没有需求。社会责任要求：不向儿童推销不健康食品、不利用老年人的认知弱点、不制造歧视性刻板印象。",
+        example: "澳洲对赌博、酒精、垃圾食品广告有严格限制；针对儿童的营销尤其敏感。",
+        trap: "看到定位图有空位就建议进入。要先判断“空位是不是因为没需求”。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：细分、目标、定位，三步到底怎么区分？",
+        why: "三个词都像“选顾客”，但动作不同：细分是“把市场切开”，目标是“选哪块”，定位是“在选中的那块心里怎么站”。答题时经常把“选择目标市场”写成“定位”。",
+        fix: "用三问：① 我按什么变量把市场切开了？（细分）② 我决定服务哪一块、放弃哪一块？（目标）③ 在目标顾客心中，我和竞争者有什么不同？（定位）",
+        sentence: {
+          en: "Market segmentation is the process of dividing a market into distinct groups of buyers with different needs, characteristics or behaviours, who might require separate products or marketing programs.",
+          zh: "市场细分是把市场划分为具有不同需要、特征或行为、可能需要不同产品或营销方案的购买者群体的过程。",
+          note: "distinct groups 是“互不相同的群体”；require 在这里是“需要”。"
+        }
+      },
+      {
+        q: "难点 2：定位图上的“空位”= 机会吗？",
+        why: "很多案例分析题看到定位图中间有空位，就写“建议进入该空白市场”。但空位可能是因为没有需求、利润太薄、或已被替代方案满足。",
+        fix: "四问：这个空位有足够需求吗？顾客能感知差异吗？我们有能力占据吗？竞争者能轻易复制吗？四个都“是”，才是机会。"
+      }
+    ],
+    quiz: [
+      { q: "STP 的正确顺序是：", opts: ["定位 → 细分 → 目标", "细分 → 目标 → 定位", "目标 → 定位 → 细分", "细分 → 定位 → 目标"], a: 1, why: "先分割市场，再选择目标，最后在目标顾客心中定位。" },
+      { q: "按“生活方式、价值观、人格”划分市场，属于：", opts: ["地理细分", "人口细分", "心理细分", "行为细分"], a: 2, why: "心理细分（psychographic）关注生活方式、价值观与人格。" },
+      { q: "“这个细分市场只有 200 人，虽然需求独特，但无法盈利。”这主要违反了有效细分的哪条标准？", opts: ["可衡量", "可进入", "足够大", "可行动"], a: 2, why: "substantial（足够大）要求细分市场有足够规模与利润潜力。" },
+      { q: "Aesop 只服务高端护肤人群，不追求大众覆盖。这属于：", opts: ["无差异营销", "差异化营销", "集中营销", "微观营销"], a: 2, why: "集中（concentrated/niche）营销聚焦一个细分市场。" },
+      { q: "定位陈述中“because”后面的部分作用是：", opts: ["描述目标顾客", "给出支持定位的理由/证据", "列出价格", "说明渠道"], a: 1, why: "定位需要“理由相信”（reason to believe），否则只是口号。" }
+    ],
+    summary: [
+      { k: "STP", v: "切开 → 选择 → 占位，三步不可逆。" },
+      { k: "细分依据", v: "地理、人口、心理、行为。" },
+      { k: "五标准", v: "可衡量、可进入、足够大、可区分、可行动。" },
+      { k: "定位", v: "为谁 + 什么品类 + 什么独特利益 + 为什么信。" }
+    ],
+    checklist: [
+      "我能用三问区分细分、目标与定位。",
+      "我能把四个细分依据各举一例。",
+      "我能用五个标准评估一个细分市场。",
+      "我能写出一句完整的定位陈述。"
+    ]
+  },
+  {
+    n: 7,
+    part: 3,
+    en: "Products, Services and Brands: Offering Customer Value",
+    zh: "产品、服务与品牌：提供顾客价值",
+    pages: "教材第 202–233 页",
+    minutes: 50,
+    star: 2,
+    bigQ: "顾客买的到底是什么？为什么同样的东西，贴上不同品牌就值不同的价？",
+    oneLine: "产品是价值的载体：核心利益、实体形式、附加服务三层；品牌则是这些价值在顾客心中的总和。",
+    objectives: [
+      { en: "Define product and the main classifications of products and services.", zh: "定义产品，并说明产品与服务的主要分类。" },
+      { en: "Describe decisions about individual products, product lines and product mixes.", zh: "描述单个产品、产品线与产品组合的决策。" },
+      { en: "Identify the four characteristics of services and the additional considerations.", zh: "识别服务的四个特性及额外的营销考虑。" },
+      { en: "Describe brand strategy and how companies build and manage brands.", zh: "描述品牌战略，以及企业如何建立与管理品牌。" }
+    ],
+    concepts: [
+      {
+        en: "Product & Three Levels", zh: "产品与三个层次", star: 2,
+        def: "产品是市场上供注意、获取、使用或消费，以满足需要或欲望的任何东西；分核心利益、实际产品、附加产品三层。",
+        detail: "核心利益：顾客真正买的好处（钻头买的是“孔”）；实际产品：质量、特征、设计、包装、品牌名；附加产品：安装、售后、保修、配送。竞争越来越多发生在“附加层”。",
+        example: "酒店：核心是“睡个好觉”，实际是房间与床品，附加是早餐、延迟退房、会员权益。",
+        trap: "只描述实体产品，忽略核心利益与附加服务。"
+      },
+      {
+        en: "Product Classifications", zh: "产品分类", star: 2,
+        def: "消费品分便利品、选购品、特殊品、非渴求品；产业用品分材料与部件、资本项目、辅助用品与服务。",
+        detail: "便利品：频繁、低参与、低价格（牛奶）；选购品：比较质量价格（家电）；特殊品：强品牌偏好、愿付出努力（奢侈品）；非渴求品：不主动想买（保险、葬礼服务）。分类决定渠道、价格与传播强度。",
+        example: "Chemist Warehouse 的维生素是便利品；Aesop 的香水是特殊品；Headspace 的服务更像非渴求品。",
+        trap: "按“价格高低”分类。分类看的是“购买行为与参与度”，不是绝对价格。"
+      },
+      {
+        en: "Product Line & Product Mix", zh: "产品线与产品组合", star: 2,
+        def: "产品线是一组相关产品；产品组合是企业所有产品线的集合，用宽度、长度、深度衡量。",
+        detail: "宽度 = 有多少条产品线；长度 = 产品项目总数；深度 = 每条线里有多少变体。决策包括：向下/向上延伸、双向延伸、产品线填充、组合优化。",
+        example: "Apple：宽度（iPhone/Mac/iPad/Watch）；长度（各品类型号总数）；深度（iPhone 的颜色/容量）。",
+        trap: "把“宽度”和“长度”弄反。宽度看“几条线”，长度看“多少个产品项目”。"
+      },
+      {
+        en: "Service Characteristics", zh: "服务的四个特性", star: 3,
+        def: "无形性（intangibility）、不可分离性（inseparability）、可变性（variability）、易逝性（perishability）。",
+        detail: "无形：顾客无法预先感知，需要“有形线索”（环境、人员、证书）；不可分离：生产与消费同时发生，员工就是产品的一部分；可变：质量随人、时、地变化，需要标准化与培训；易逝：不能库存，需要需求管理（预约、动态定价）。",
+        example: "理发：看不见效果（无形）、理发师与顾客同时在场（不可分离）、不同理发师效果不同（可变）、空椅子不能存起来（易逝）。",
+        trap: "把“不可分离”理解为“不能分开收费”。它指生产与消费同时发生。"
+      },
+      {
+        en: "Service–Profit Chain", zh: "服务—利润链", star: 2,
+        def: "内部服务质量 → 员工满意与忠诚 → 员工提供的外部服务价值 → 顾客满意与忠诚 → 增长与利润。",
+        detail: "逻辑是“满意的员工带来满意的顾客”。配套做法：内部营销（把员工当顾客）、服务差异化、服务质量管理、生产率管理。",
+        example: "新加坡航空、Costco 的高员工薪酬与低流失率，被视为服务—利润链的实践。",
+        trap: "把“服务好”只归因于员工态度，忽略内部流程与授权。"
+      },
+      {
+        en: "Brand Equity", zh: "品牌资产", star: 3,
+        def: "品牌名字与符号给产品带来的附加价值，体现在顾客的认知、偏好、忠诚与支付意愿上。",
+        detail: "品牌资产不是财务数字，而是顾客心智中的差异效应：更高的感知质量、更强的联想、更高的忠诚、更大的溢价空间。建立路径：差异化价值 → 一致的传播 → 长期一致体验。",
+        example: "同样的白 T 恤，贴上传奇品牌标志可以卖 5 倍价格——多出来的部分就是品牌资产。",
+        trap: "把品牌资产等同于“品牌知名度”。知名度只是其中一环。"
+      },
+      {
+        en: "Brand Strategy", zh: "品牌战略", star: 2,
+        def: "品牌定位、品牌名称选择、品牌赞助者（制造商/自有品牌/许可/联合）与品牌发展（产品线延伸、品牌延伸、多品牌、新品牌）。",
+        detail: "产品线延伸：同一品牌在新变体；品牌延伸：同一品牌进入新品类（风险是稀释）；多品牌：同一企业多个品牌覆盖不同细分；新品牌：新品类或避免冲突。",
+        example: "Coles 的自有品牌（private label）与全国品牌并存；Virgin 从航空延伸到金融、电信（品牌延伸）。",
+        trap: "品牌延伸不是越远越好；与品牌核心联想不匹配会稀释品牌资产。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：产品三层次，为什么“核心利益”最难写？",
+        why: "大家容易写“产品就是它的功能”，但核心利益是顾客视角的“好处”，不是产品视角的“属性”。写错会让整个案例分析变成产品说明书。",
+        fix: "用“顾客雇佣它来完成什么任务”来问：钻头完成的是“打孔”，酒店完成的是“睡个好觉”，教育完成的是“获得能力/身份”。功能是手段，利益是目的。",
+        sentence: {
+          en: "A product is anything that can be offered to a market for attention, acquisition, use or consumption that might satisfy a need or want.",
+          zh: "产品是可以提供给市场，供注意、获取、使用或消费，并可能满足需要或欲望的任何东西。",
+          note: "acquisition 是“获取”（购买/获得），不只是“买”；might satisfy 表示“可能满足”，强调顾客感知。"
+        }
+      },
+      {
+        q: "难点 2：服务的四个特性，怎么对应营销对策？",
+        why: "背四个词不难，难的是把“特性 → 问题 → 对策”连起来。考试常给一个服务场景，问“如何应对易逝性”。",
+        fix: "四组配对：无形 → 有形化（环境、制服、评价）；不可分离 → 员工培训与顾客参与；可变 → 标准化/质量监控；易逝 → 预约、动态定价、需求平滑。"
+      }
+    ],
+    quiz: [
+      { q: "顾客买钻头，真正想得到的是“墙上的孔”。这属于产品三层次中的：", opts: ["核心利益", "实际产品", "附加产品", "品牌资产"], a: 0, why: "核心利益是顾客真正购买的好处。" },
+      { q: "牛奶、面包这类频繁购买、低参与的产品属于：", opts: ["选购品", "特殊品", "便利品", "非渴求品"], a: 2, why: "便利品购买频繁、价格低、决策参与度低。" },
+      { q: "酒店房间不能“存起来留到明天卖”，体现服务的：", opts: ["无形性", "不可分离性", "可变性", "易逝性"], a: 3, why: "易逝性指服务不能库存，需要需求管理。" },
+      { q: "同一品牌从咖啡延伸到咖啡机，属于：", opts: ["产品线延伸", "品牌延伸", "多品牌", "新品牌"], a: 1, why: "品牌延伸是同一品牌进入新品类；产品线延伸是同品类的新变体。" },
+      { q: "品牌资产最准确的描述是：", opts: ["品牌 logo 的设计价值", "品牌给产品带来的附加价值与顾客差异反应", "企业注册品牌的成本", "广告投放总额"], a: 1, why: "品牌资产是品牌名字/符号带来的附加价值与顾客反应差异。" }
+    ],
+    summary: [
+      { k: "三层次", v: "核心利益 → 实际产品 → 附加产品。" },
+      { k: "四类消费品", v: "便利、选购、特殊、非渴求。" },
+      { k: "服务四特性", v: "无形、不可分离、可变、易逝。" },
+      { k: "品牌", v: "品牌资产 = 心智中的附加价值；延伸需匹配核心联想。" }
+    ],
+    checklist: [
+      "我能用“顾客雇佣它做什么”说出核心利益。",
+      "我能按购买行为把消费品分成四类。",
+      "我能把服务四特性各自对应的营销对策说出来。",
+      "我能解释品牌资产与品牌知名度的区别。"
+    ]
+  },
+  {
+    n: 8,
+    part: 3,
+    en: "New Products: Developing and Managing Innovation",
+    zh: "新产品：开发与管理创新",
+    pages: "教材第 234–259 页",
+    minutes: 45,
+    star: 2,
+    bigQ: "为什么大多数新产品会失败？成功的新产品做对了什么？",
+    oneLine: "新产品开发是“漏斗”：大量想法经过筛选、测试、分析，最后只有少数进入商业化。",
+    objectives: [
+      { en: "Explain how companies find and develop new-product ideas.", zh: "解释企业如何寻找并开发新产品创意。" },
+      { en: "List and define the steps in the new-product development process.", zh: "列出并定义新产品开发过程的步骤。" },
+      { en: "Describe the main considerations in managing new-product development.", zh: "描述管理新产品开发的主要考虑。" },
+      { en: "Describe the product life cycle and strategies for each stage.", zh: "描述产品生命周期及各阶段的战略。" }
+    ],
+    concepts: [
+      {
+        en: "New-Product Development Process", zh: "新产品开发流程（八步）", star: 3,
+        def: "创意产生 → 创意筛选 → 概念开发与测试 → 营销战略制定 → 商业分析 → 产品开发 → 试销 → 商业化。",
+        detail: "前四步是“想清楚”，后四步是“做出来、卖出去”。每一步都是过滤器：越往后成本越高，所以要在便宜的前段淘汰坏想法。",
+        example: "一款新饮料：员工/顾客提想法（创意）→ 筛掉不合法/不契合的（筛选）→ 给消费者描述概念并测试（概念测试）→ 定价/渠道/预算（营销战略）→ 销量利润预测（商业分析）→ 做样品（开发）→ 小范围上架（试销）→ 全国铺货（商业化）。",
+        trap: "把“试销”放在“商业化”之后，或漏掉“商业分析”。顺序题必考。"
+      },
+      {
+        en: "Idea Generation & Screening", zh: "创意产生与筛选", star: 1,
+        def: "创意来源包括内部（研发、员工、销售）与外部（顾客、竞争者、经销商、供应商、众包）；筛选是剔除不契合企业战略/资源/市场机会的想法。",
+        detail: "创意越多越好，但要有“创意管理系统”收集与评估。筛选要写清标准：市场吸引力、企业能力、战略契合、风险。",
+        example: "Lego Ideas 让粉丝提交设计并投票，是外部创意与众包的典型。",
+        trap: "把“筛选”当“概念测试”。筛选是内部粗筛，概念测试是拿给消费者。"
+      },
+      {
+        en: "Concept Development, Testing & Business Analysis", zh: "概念开发、测试与商业分析", star: 2,
+        def: "把创意变成“消费者能理解的产品概念”，测试其吸引力；再用销量、成本、利润预测判断商业可行性。",
+        detail: "概念测试常问：你理解这个产品吗？会买吗？为什么？与现有产品相比如何？商业分析包括市场潜力、销售预测、成本、利润、盈亏平衡。",
+        example: "把“一款更健康的零食”具体化为“高蛋白、低糖、适合健身后吃的巧克力棒”，再测试购买意愿。",
+        trap: "概念测试问“你喜欢吗”没有意义；要问“你会买吗、替代什么、愿意付多少”。"
+      },
+      {
+        en: "Test Marketing & Commercialisation", zh: "试销与商业化", star: 2,
+        def: "试销是在真实市场的小范围测试营销方案；商业化是全面推向市场，需决定时机、地点、目标市场与上市策略。",
+        detail: "试销能验证 4P 与销量，但成本高、易被竞争者看到。商业化要选“先进入哪个市场”（滚动/同时/抢先），并匹配产能与渠道。",
+        example: "新口味先在维州部分 Coles 上架 3 个月，再全国推广。",
+        trap: "认为“试销一定好”。对快速被模仿的产品，试销可能泄露策略。"
+      },
+      {
+        en: "Product Life Cycle (PLC)", zh: "产品生命周期", star: 3,
+        def: "导入期、成长期、成熟期、衰退期；每个阶段的销量、利润、竞争与营销目标不同。",
+        detail: "导入：销量低、成本高、亏损，目标是建立知晓与试用；成长：销量利润快速上升、竞争者进入，目标是扩大份额；成熟：销量趋平、竞争激烈、利润稳定，目标是防守份额与差异化；衰退：销量利润下降，目标是收割/维持/剥离。",
+        example: "智能手机：成熟期；VR 头显：成长期；固定电话：衰退期。",
+        trap: "PLC 是“产品品类/形式”的生命周期，不是品牌生命周期；也不是所有产品都会走完四阶段。"
+      },
+      {
+        en: "PLC Strategies", zh: "生命周期各阶段策略", star: 2,
+        def: "导入重“试销与教育”，成长重“份额与渠道扩张”，成熟重“差异化与促销”，衰退重“收割或退出”。",
+        detail: "成熟期常见策略：市场改良（新用户/新场景）、产品改良（质量/特征/样式）、营销组合改良（价格/渠道/传播）。衰退期要避免“情感绑架”，用利润与战略价值判断。",
+        example: "可乐在成熟期不断做“新场景 + 新包装 + 联名”，就是市场与产品改良。",
+        trap: "在成熟期继续大幅降价换增长，可能伤害利润与品牌。"
+      },
+      {
+        en: "Social Responsibility & International Product Decisions", zh: "产品决策的社会责任与国际化", star: 2,
+        def: "产品决策要兼顾安全、质量、环保、知识产权与消费者知情；国际化要决定标准化还是本地化。",
+        detail: "社会责任包括：产品安全、召回、包装环保、计划性淘汰、对弱势群体的影响。国际化：标准化省成本、本地化更贴合；常见“glocal”折中。",
+        example: "澳洲的食品健康星级评分（Health Star Rating）影响包装与配方。",
+        trap: "把“本地化”理解为只改语言。配方、规格、渠道、价格都可能要改。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：NPD 八步顺序，怎么记不混？",
+        why: "八个步骤名称相近（概念开发/产品开发、试销/商业化），顺序题一错就全错。",
+        fix: "分两段记：想（创意→筛选→概念→战略→商业分析）+ 做（开发→试销→上市）。口诀：想、筛、念、略、算；开、试、商。",
+        sentence: {
+          en: "New-product development is the development of original products, product improvements, product modifications and new brands through the firm's own product development efforts.",
+          zh: "新产品开发是企业通过自身的研发努力，开发原创产品、产品改进、产品改良与新品牌的过程。",
+          note: "original 是“原创的”；product improvements（改进）与 modifications（改良）程度不同。"
+        }
+      },
+      {
+        q: "难点 2：PLC 与 BCG 矩阵别混",
+        why: "两者都分四格、都谈增长与份额，但 PLC 是“时间阶段”，BCG 是“业务组合定位”。",
+        fix: "PLC 看“产品从生到死”：导入/成长/成熟/衰退；BCG 看“现在该投还是该收”：明星/现金牛/问号/瘦狗。一个产品在成熟期仍可能是明星业务。"
+      }
+    ],
+    quiz: [
+      { q: "新产品开发流程的正确顺序是：", opts: ["创意 → 概念测试 → 筛选 → 商业分析 → 开发 → 试销 → 商业化", "创意 → 筛选 → 概念开发与测试 → 营销战略 → 商业分析 → 产品开发 → 试销 → 商业化", "筛选 → 创意 → 开发 → 试销 → 商业化", "创意 → 商业分析 → 筛选 → 开发 → 试销"], a: 1, why: "八步：创意、筛选、概念、战略、商业分析、开发、试销、商业化。" },
+      { q: "把“更健康的零食”具体描述为“高蛋白低糖、健身后吃”，属于：", opts: ["创意产生", "概念开发", "商业分析", "试销"], a: 1, why: "概念开发是把创意转成消费者能理解的具体版本。" },
+      { q: "产品进入成熟期，销量趋平、竞争激烈，企业最应该：", opts: ["立刻退出", "加大差异化与营销组合改良，防守份额", "大幅提价", "停止广告"], a: 1, why: "成熟期目标是维持份额与利润，靠差异化与组合改良。" },
+      { q: "试销的最大风险是：", opts: ["成本太低", "策略被竞争者提前看到", "消费者太喜欢", "渠道不接受"], a: 1, why: "试销暴露 4P，易被快速模仿者抢先。" },
+      { q: "下列哪项属于“创意筛选”而不是“概念测试”？", opts: ["给消费者描述产品并问购买意愿", "按企业战略与资源剔除不合适的想法", "做样品", "小范围上架"], a: 1, why: "筛选是内部评估；概念测试才拿给消费者。" }
+    ],
+    summary: [
+      { k: "八步", v: "想五步（创意→筛选→概念→战略→分析）+ 做三步（开发→试销→上市）。" },
+      { k: "PLC", v: "导入、成长、成熟、衰退，各有不同目标。" },
+      { k: "成熟期", v: "市场改良、产品改良、组合改良。" },
+      { k: "失败主因", v: "高估市场、定位错误、价格过高、渠道不足、竞争者反击。" }
+    ],
+    checklist: [
+      "我能按顺序说出 NPD 八步。",
+      "我能区分创意筛选与概念测试。",
+      "我能说出 PLC 四阶段的目标与策略。",
+      "我能解释为什么试销不一定总要做。"
+    ]
+  },
+  {
+    n: 9,
+    part: 3,
+    en: "Pricing: Capturing Customer Value",
+    zh: "定价：获取顾客价值",
+    pages: "教材第 260–293 页",
+    minutes: 50,
+    star: 3,
+    bigQ: "价格是唯一直接产生收入的 P，它到底该由成本、竞争，还是顾客价值决定？",
+    oneLine: "好定价不是“算成本加利润”，而是先看顾客感知价值，再用成本设底线、用竞争做参照。",
+    objectives: [
+      { en: "Identify the three main pricing strategies and the factors affecting price.", zh: "识别三大定价战略及影响价格的因素。" },
+      { en: "Explain the internal and external considerations affecting pricing decisions.", zh: "解释影响定价的内部与外部因素。" },
+      { en: "Describe the main strategies for pricing new products.", zh: "描述新产品定价的主要战略。" },
+      { en: "Explain product-mix pricing and price-adjustment strategies.", zh: "解释产品组合定价与价格调整战略。" },
+      { en: "Discuss price changes and public policy issues in pricing.", zh: "讨论价格变动与定价中的公共政策问题。" }
+    ],
+    concepts: [
+      {
+        en: "Three Pricing Strategies", zh: "三大定价战略", star: 3,
+        def: "顾客价值导向（value-based）、成本导向（cost-based）、竞争导向（competition-based）。",
+        detail: "价值导向：先定目标价，再倒推成本（“顾客愿意为价值付多少”）；成本导向：成本 + 加成，或盈亏平衡/目标利润；竞争导向：参考竞争者价格与市场地位。三者常组合使用：价值定上限，成本定下限，竞争定参照。",
+        example: "澳洲咖啡 $5：顾客对“第三空间”的感知价值定上限，租金/人工/豆子成本定下限，隔壁店价格做参照。",
+        trap: "认为“成本决定价格”。成本只是下限，价格由价值感知与竞争共同决定。"
+      },
+      {
+        en: "Cost-Based Pricing", zh: "成本导向定价", star: 2,
+        def: "成本加成定价、盈亏平衡定价、目标利润定价。",
+        detail: "成本加成：单位成本 ×（1+加成率），简单但忽略需求与竞争；盈亏平衡：固定成本 ÷（单价 − 单位变动成本），算出保本销量；目标利润：在预期销量下反推价格。",
+        example: "一杯咖啡原料+人工+租金分摊 $3.5，按 40% 加成定价 $4.9。",
+        trap: "把“固定成本”算进单位变动成本。固定成本要按销量分摊。"
+      },
+      {
+        en: "Value-Based Pricing", zh: "价值导向定价", star: 3,
+        def: "以顾客对产品价值的感知为起点设定价格，再反向控制成本。",
+        detail: "先问“顾客愿意为这些利益付多少”，再决定成本结构能否支撑。需要识别顾客的价值驱动因素（省时、省钱、身份、安心），并可用“经济价值分析”（与替代方案对比）。",
+        example: "Dyson 吹风机定价远高于普通吹风机，因为顾客感知到“快干、不伤发、设计感”的价值。",
+        trap: "把“价值”当“便宜”。价值定价可以很贵，只要顾客感知的价值足够。"
+      },
+      {
+        en: "New-Product Pricing", zh: "新产品定价", star: 2,
+        def: "市场撇脂（skimming）与市场渗透（penetration）。",
+        detail: "撇脂：先高价、快速回收研发成本，再逐步降价；适合创新性强、竞争少、价格不敏感的市场。渗透：先低价快速抢占份额、建立网络效应；适合价格敏感、规模效应明显、竞争易进入的市场。",
+        example: "新款 iPhone 首发高价（撇脂）；Netflix/Uber 早期低价补贴（渗透）。",
+        trap: "认为“渗透定价=低价策略”适用于所有新品。渗透需要产能、成本与留存支撑。"
+      },
+      {
+        en: "Product-Mix Pricing", zh: "产品组合定价", star: 2,
+        def: "产品线定价、可选产品定价、附属产品定价、副产品定价、产品捆绑定价。",
+        detail: "产品线：用价格阶梯引导升级；可选：主产品+附加选项；附属（captive）：剃刀-刀片模式，主产品低价、耗材高价；副产品：利用废料创收；捆绑：组合价低于单买之和。",
+        example: "打印机便宜、墨盒贵（附属产品定价）；麦当劳套餐比单点便宜（捆绑）。",
+        trap: "把“捆绑”当“打折”。捆绑是组合定价策略，核心是让整体价值更高。"
+      },
+      {
+        en: "Price-Adjustment Strategies", zh: "价格调整战略", star: 2,
+        def: "折扣与折让、细分定价、心理定价、促销定价、地理定价、动态与个性化定价、国际定价。",
+        detail: "细分定价：同一产品对不同人群/场景不同价（学生票、早鸟）；心理定价：$9.99、锚定、参考价；促销：短期降价/优惠券；动态：随需求实时变价（Uber 高峰）。",
+        example: "电影院学生票、航空公司的收益管理、Uber 的动态加价。",
+        trap: "把“细分定价”与“价格歧视”混为一谈。前者若基于可区分需求且不违法，是正常策略。"
+      },
+      {
+        en: "Price Changes & Public Policy", zh: "价格变动与公共政策", star: 2,
+        def: "主动降价/提价，以及对竞争者价格变动的反应；法律禁止掠夺性定价、价格合谋、误导性定价等。",
+        detail: "降价可能引发价格战、损害品牌；提价要沟通理由（成本、价值）。澳洲《竞争与消费者法》禁止：价格合谋、转售价格维持、掠夺性定价、虚假原价/折扣。",
+        example: "ACCC 曾对虚假“原价”与“折扣”开出罚单。",
+        trap: "把“跟随降价”当唯一反应。还可：维持价格+提升价值、非价格竞争、退出细分。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：为什么“成本加成”经常定错价？",
+        why: "成本加成只看企业内部，忽略顾客感知价值与竞争。成本低的产品可能被贱卖，成本高的产品可能根本卖不动。",
+        fix: "记住三层：价值定上限（顾客最多愿付多少），成本定下限（不能长期亏），竞争定参照（同类产品什么价）。三者夹出的区间才是可行价格。",
+        sentence: {
+          en: "Price is the amount of money charged for a product or service, or the sum of the values that customers exchange for the benefits of having or using the product or service.",
+          zh: "价格是为产品或服务收取的金额，或者顾客为获得/使用产品或服务的利益而交换的价值总和。",
+          note: "the sum of the values 强调价格不只是数字，也是“顾客付出的价值总和”。"
+        }
+      },
+      {
+        q: "难点 2：撇脂 vs 渗透，怎么选？",
+        why: "两个策略方向相反，题目常给一个新品场景问“应采用哪种”。选错往往因为只看“想赚钱”或“想抢份额”。",
+        fix: "看四个条件：需求价格弹性（敏感→渗透）、竞争进入难度（易进入→渗透）、规模效应（强→渗透）、创新独特性（强→撇脂）。再叠加产能与品牌定位。"
+      }
+    ],
+    quiz: [
+      { q: "“先确定顾客愿意支付的价格，再倒推成本”属于：", opts: ["成本加成定价", "价值导向定价", "竞争导向定价", "撇脂定价"], a: 1, why: "价值导向以顾客感知价值为起点。" },
+      { q: "固定成本 $60,000，单价 $20，单位变动成本 $8。盈亏平衡销量是：", opts: ["3,000", "5,000", "7,500", "10,000"], a: 1, why: "60,000 ÷ (20−8) = 5,000。" },
+      { q: "新款高端手机首发定价 $1,800，半年后逐步降价。这属于：", opts: ["渗透定价", "撇脂定价", "捆绑定价", "动态定价"], a: 1, why: "先高价回收研发成本，再逐步降价，是撇脂。" },
+      { q: "打印机便宜、墨盒贵，属于：", opts: ["产品线定价", "可选产品定价", "附属产品定价", "副产品定价"], a: 2, why: "captive-product pricing：主产品低价，耗材高价。" },
+      { q: "澳洲法律明确禁止的定价行为是：", opts: ["学生折扣", "价格合谋", "早鸟票", "捆绑销售"], a: 1, why: "价格合谋（price fixing）违反竞争法。" }
+    ],
+    summary: [
+      { k: "三策略", v: "价值定上限、成本定下限、竞争做参照。" },
+      { k: "新品", v: "撇脂（高价快收）vs 渗透（低价抢量）。" },
+      { k: "组合", v: "线/可选/附属/副产品/捆绑。" },
+      { k: "调整", v: "折扣、细分、心理、促销、地理、动态。" }
+    ],
+    checklist: [
+      "我能用“上限/下限/参照”解释定价区间。",
+      "我能算盈亏平衡销量。",
+      "我能判断撇脂与渗透的适用条件。",
+      "我能说出三种价格调整策略并举例。"
+    ]
+  },
+  {
+    n: 10,
+    part: 3,
+    en: "Placement: Customer Value Fulfilment",
+    zh: "渠道：实现顾客价值",
+    pages: "教材第 294–339 页",
+    minutes: 50,
+    star: 2,
+    bigQ: "产品造好了，怎么“在对的时间、对的地点、以对的方式”送到顾客手里？",
+    oneLine: "渠道不是“物流”，而是一整条价值交付网络：谁接触顾客、谁承担风险、谁分走利润。",
+    objectives: [
+      { en: "Describe supply chain management and how marketing channels add value.", zh: "描述供应链管理以及营销渠道如何增加价值。" },
+      { en: "Describe the nature of marketing channels and how they organise to create value.", zh: "描述营销渠道的性质及其组织方式。" },
+      { en: "Discuss channel behaviour and organisation, including VMS.", zh: "讨论渠道行为与组织，包括垂直营销系统。" },
+      { en: "Explain channel design and management decisions.", zh: "解释渠道设计与管理决策。" },
+      { en: "Describe retailing and wholesaling.", zh: "描述零售与批发。" }
+    ],
+    concepts: [
+      {
+        en: "Supply Chain & Value Delivery Network", zh: "供应链与价值交付网络", star: 1,
+        def: "供应链是从原材料到最终顾客的全链条；价值交付网络是企业、供应商、分销商、顾客共同构成的网络。",
+        detail: "现代竞争不是“企业 vs 企业”，而是“网络 vs 网络”。供应链管理要平衡：成本、速度、可靠性、灵活性。",
+        example: "澳洲牛肉从牧场到 Coles 货架，涉及养殖、加工、冷链、配送、门店。",
+        trap: "把供应链只看成“物流”。它还包括信息流、资金流与关系。"
+      },
+      {
+        en: "Marketing Channel & Channel Levels", zh: "营销渠道与渠道级数", star: 2,
+        def: "营销渠道是让产品/服务从生产者转移到消费者的相互依赖的组织；渠道级数指中间环节的数量。",
+        detail: "零级（直销）、一级（零售商）、二级（批发商+零售商）、三级（代理+批发+零售）。级数越多，覆盖可能越广，但控制力越弱、加价越多。",
+        example: "农场直销（零级）；Aesop 官网直销 + 门店（零/一级）；超市里的全国品牌（二级）。",
+        trap: "认为“渠道越短越好”。短渠道控制强，但覆盖与效率可能不足。"
+      },
+      {
+        en: "How Channel Members Add Value", zh: "渠道成员如何增加价值", star: 2,
+        def: "通过信息、促销、接触、匹配、谈判、实体分销、融资、承担风险等职能，弥合生产者与消费者之间的“数量、品种、时间、地点”缺口。",
+        detail: "中间商不是“多余的加价者”，他们承担了生产者不愿/不能承担的功能。去掉中间商，功能不会消失，只会转移给生产者或顾客。",
+        example: "批发商把 20 个农场的产品汇总、分级、配送到 200 家餐厅，降低了双方的交易成本。",
+        trap: "说“中间商只加价不创造价值”。这是外行判断，考试会扣分。"
+      },
+      {
+        en: "Channel Behaviour & VMS", zh: "渠道行为与垂直营销系统", star: 3,
+        def: "渠道冲突分水平（同级之间）与垂直（上下游之间）；VMS 分公司型、契约型（特许经营）、管理型。",
+        detail: "公司型：一方拥有上下游；契约型：合同约束（特许经营最常见）；管理型：由一方主导协调（如强势品牌）。冲突不一定坏，适度冲突能促进创新。",
+        example: "McDonald's 特许经营是契约型 VMS；Woolworths 自有品牌与供应商的关系更接近管理型。",
+        trap: "把“垂直冲突”与“水平冲突”弄反。上下游是垂直，同级是水平。"
+      },
+      {
+        en: "Channel Design Decisions", zh: "渠道设计决策", star: 2,
+        def: "分析顾客需要 → 设定渠道目标 → 识别主要备选方案（类型、数量、责任）→ 评估（经济性、控制、适应性）。",
+        detail: "渠道长度/宽度：密集分销（便利品）、选择分销（选购品）、独家分销（奢侈品）。评估要看：销售与成本（经济性）、控制力、环境变化的适应性。",
+        example: "可口可乐密集分销；Aesop 选择/独家分销；特斯拉直销。",
+        trap: "只算渠道成本，不算渠道带来的销售与覆盖。经济性评估要“增量利润”。"
+      },
+      {
+        en: "Retailing", zh: "零售", star: 1,
+        def: "直接向最终消费者销售产品/服务的所有活动；零售商按服务、价格、品类、所有权组织方式分类。",
+        detail: "零售决策：目标市场与定位、产品 assortment、价格、促销、地点。趋势：体验化、数字化、全渠道、自有品牌、可持续。",
+        example: "Coles（超市）、Bunnings（仓储式）、Mecca（体验式）、Chemist Warehouse（折扣）。",
+        trap: "把“零售”只当“开实体店”。电商、自动售货、直播都算零售。"
+      },
+      {
+        en: "Wholesaling & Omnichannel", zh: "批发与全渠道", star: 2,
+        def: "批发是向转售者/企业买家销售的活动；全渠道是线上线下、多触点的无缝整合。",
+        detail: "批发商提供：仓储、配送、分类、融资、市场信息。全渠道要求库存、价格、会员、服务在触点间一致，而不是“多渠道各自为政”。",
+        example: "Bunnings 的线上查库存 + 门店自提 + 送货，是全渠道；只有网店+实体店但不打通，是多渠道。",
+        trap: "把“多渠道”当“全渠道”。全渠道的关键是“无缝整合”。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：渠道级数怎么数？",
+        why: "“一级渠道”不是“一个中间商”，而是“一个中间环节”。生产者→零售商→消费者是一级；生产者→批发商→零售商→消费者是二级。",
+        fix: "从生产者出发，数“中间环节的层数”，不数参与者个数。多个零售商仍是一级。",
+        sentence: {
+          en: "A marketing channel is a set of interdependent organisations that help make a product or service available for use or consumption by the consumer or business user.",
+          zh: "营销渠道是一组相互依赖的组织，帮助产品或服务可供消费者或企业用户使用或消费。",
+          note: "interdependent 是“相互依赖的”，暗示渠道成员既有合作也有冲突。"
+        }
+      },
+      {
+        q: "难点 2：中间商“只加价”吗？",
+        why: "直觉上，去掉中间商价格会更低；但中间商承担了信息、分销、库存、风险等功能，去掉后这些成本会转移。",
+        fix: "用“功能转移”而非“功能消失”思考：直销省了批发商加价，但企业要自建仓储、销售、客服，成本可能更高。判断题要看“总系统成本”，不是“单个环节加价”。"
+      }
+    ],
+    quiz: [
+      { q: "生产者 → 零售商 → 消费者，属于：", opts: ["零级渠道", "一级渠道", "二级渠道", "三级渠道"], a: 1, why: "一个中间环节（零售商）= 一级渠道。" },
+      { q: "下列哪项不是渠道成员增加的价值？", opts: ["信息收集", "实体分销", "承担库存风险", "自动降低产品生产成本"], a: 3, why: "渠道不直接降低生产成本；它降低交易与交付成本。" },
+      { q: "McDonald's 通过特许经营合同组织渠道，属于：", opts: ["公司型 VMS", "契约型 VMS", "管理型 VMS", "水平营销系统"], a: 1, why: "特许经营是契约型垂直营销系统。" },
+      { q: "奢侈品通常采用：", opts: ["密集分销", "选择/独家分销", "自动售货", "直销 only"], a: 1, why: "独家/选择分销保护品牌形象与服务体验。" },
+      { q: "“线上下单、门店自提、库存打通”体现：", opts: ["多渠道", "全渠道", "单渠道", "水平渠道"], a: 1, why: "全渠道强调触点间的无缝整合。" }
+    ],
+    summary: [
+      { k: "渠道", v: "一组相互依赖的组织，弥合数量/品种/时间/地点缺口。" },
+      { k: "级数", v: "数中间环节，不数参与者。" },
+      { k: "VMS", v: "公司型、契约型、管理型。" },
+      { k: "零售", v: "体验化、数字化、全渠道。" }
+    ],
+    checklist: [
+      "我能数出渠道级数并举例。",
+      "我能说出渠道成员的八项职能。",
+      "我能区分三种 VMS。",
+      "我能解释多渠道与全渠道的差别。"
+    ]
+  }
+);
+
+/* 第 11–14 章 + 术语补充 */
+DATA.chapters.push(
+  {
+    n: 11,
+    part: 3,
+    en: "Communicating Customer Value: Advertising and Public Relations",
+    zh: "传播顾客价值：广告与公共关系",
+    pages: "教材第 340–375 页",
+    minutes: 45,
+    star: 2,
+    bigQ: "信息爆炸的时代，品牌怎样让同一条信息穿过噪声、被记住？",
+    oneLine: "传播不是“发广告”，而是用一整套工具，在每一个接触点说同一件事。",
+    objectives: [
+      { en: "Define the five promotion mix tools for communicating customer value.", zh: "定义传播顾客价值的五种促销组合工具。" },
+      { en: "Discuss the changing communications environment and integrated marketing communications.", zh: "讨论变化的传播环境与整合营销传播。" },
+      { en: "Describe advertising objectives, budgets, strategy and evaluation.", zh: "描述广告目标、预算、战略与效果评估。" },
+      { en: "Explain the role and tools of public relations.", zh: "解释公共关系的作用与工具。" }
+    ],
+    concepts: [
+      {
+        en: "Promotion Mix", zh: "促销组合（五种工具）", star: 2,
+        def: "广告、销售促进、人员销售、公共关系、直接与数字营销。",
+        detail: "五种工具各有优势：广告广而告之但成本高、难互动；销售促进短期刺激强但易伤品牌；人员销售互动深但覆盖窄；公关可信度高但控制弱；数字营销精准可测但注意力碎片化。",
+        example: "一款新饮料上市：广告建认知、样品试用（销售促进）拉尝试、店员推荐（人员销售）、媒体评测（公关）、社媒种草（数字）。",
+        trap: "把“促销”只理解为“打折”。promotion 在教材里是“传播组合”，范围大得多。"
+      },
+      {
+        en: "Integrated Marketing Communications (IMC)", zh: "整合营销传播", star: 2,
+        def: "协调所有传播工具与接触点，传递清晰、一致、有说服力的信息。",
+        detail: "IMC 要求：统一信息、统一形象、跨部门协作、以顾客接触点为中心。不是“每个渠道各说各话”，而是“同一个故事，不同讲法”。",
+        example: "Apple 的产品页、门店、广告、包装、客服语气都传达同一套“简洁、易用、高端”的信息。",
+        trap: "把 IMC 当“多渠道投放”。IMC 的核心是“一致性”与“整合”。"
+      },
+      {
+        en: "Push vs Pull Strategy", zh: "推式与拉式战略", star: 2,
+        def: "推式：把产品推给渠道成员，靠渠道向下推；拉式：直接刺激最终消费者，让需求把产品拉过渠道。",
+        detail: "推式适合低品牌认知、渠道强势、B2B；拉式适合高品牌认知、消费者驱动。现实多是“推拉结合”。",
+        example: "药品：药企向医生推广（推）；日用品：广告让消费者去超市点名购买（拉）。",
+        trap: "认为“推式=人员销售，拉式=广告”。工具只是表象，核心是“推给谁”。"
+      },
+      {
+        en: "Advertising Objectives & Budget", zh: "广告目标与预算", star: 2,
+        def: "目标分告知（inform）、说服（persuade）、提醒（remind）；预算方法有量力而行、销售百分比、竞争对等、目标任务法。",
+        detail: "告知用于新品建认知；说服用于竞争性品类；提醒用于成熟品牌。目标任务法最逻辑：先定目标 → 定任务 → 算成本。",
+        example: "新品牌打“告知”；成熟可乐打“提醒/情感”； comparative 广告打“说服”。",
+        trap: "把“销售百分比法”当最科学。它把销售当原因而非结果。"
+      },
+      {
+        en: "Advertising Strategy: Message & Media", zh: "广告战略：信息与媒体", star: 2,
+        def: "信息战略决定“说什么”（创意、诉求、AIDA），媒体战略决定“在哪说、说多少次”（reach、frequency、impact）。",
+        detail: "AIDA：注意 → 兴趣 → 欲望 → 行动。媒体选择要看目标受众的媒体习惯、成本、触点效果。reach 是触达人数，frequency 是次数，impact 是质量。",
+        example: "澳洲市场：电视仍适合大众触达，TikTok/Instagram 适合年轻人，户外适合通勤场景。",
+        trap: "只追求 reach 忽略 frequency，或只追求曝光忽略信息相关性。"
+      },
+      {
+        en: "Public Relations (PR)", zh: "公共关系", star: 1,
+        def: "通过建立良好关系、塑造正面形象、处理危机与谣言，赢得公众理解与信任的活动。",
+        detail: "PR 工具：新闻稿、演讲、活动、书面材料、视听内容、企业识别、社交媒体、危机公关。PR 的优势是“第三方背书”带来的可信度。",
+        example: "企业发布可持续发展报告、赞助社区活动、危机时公开道歉与整改。",
+        trap: "把 PR 当“免费广告”。PR 不等于可控的广告投放，可信度更高但控制力更弱。"
+      },
+      {
+        en: "The New Marketing Communications Model", zh: "新营销传播模型", star: 2,
+        def: "从大众单向传播，转向碎片化、互动化、消费者主导、数字与社交驱动的传播。",
+        detail: "变化：媒体碎片化、消费者跳过广告、UGC 与口碑影响力上升、品牌需要“参与”而非“广播”。营销者从“买注意力”转向“赢得注意力”。",
+        example: "一条 TikTok 用户测评的转化力，可能超过一支电视广告。",
+        trap: "认为“传统媒体已死”。大众媒体仍有效，只是要与数字、社交组合。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：促销组合五种工具，怎么不混？",
+        why: "五个词都像“推广”，但一个是“付费大众传播”（广告），一个是“短期激励”（销售促进），一个是“人对人”（人员销售），一个是“赢得信任”（公关），一个是“直接连接”（直接与数字）。",
+        fix: "用“付费/自有/赢得”三分：付费（广告、销售促进）、自有（官网、门店、包装）、赢得（PR、口碑、UGC）。再把人员销售放进“直接互动”。",
+        sentence: {
+          en: "Integrated marketing communications is the careful integration of a company's many communications channels to deliver a clear, consistent and compelling message about the organisation and its products.",
+          zh: "整合营销传播是谨慎整合企业的众多传播渠道，以传递关于组织及其产品的清晰、一致且有说服力的信息。",
+          note: "careful integration 强调“精心整合”；compelling 是“有说服力的、引人入胜的”。"
+        }
+      },
+      {
+        q: "难点 2：推式与拉式，判断的关键是什么？",
+        why: "同学常按“用了什么工具”判断，但推/拉的关键是“营销努力指向渠道还是消费者”。同一支广告，如果是给经销商看的，也可能是推式。",
+        fix: "问一句：钱和说服力主要花在“让渠道进货”还是“让消费者指名购买”？前者推，后者拉。"
+      }
+    ],
+    quiz: [
+      { q: "下列哪项不属于促销组合的五种工具？", opts: ["广告", "销售促进", "公共关系", "产品开发"], a: 3, why: "促销组合是传播工具；产品开发属于产品决策。" },
+      { q: "企业先确定传播目标，再推算完成目标所需任务与成本。这是：", opts: ["量力而行法", "销售百分比法", "竞争对等法", "目标任务法"], a: 3, why: "objective-and-task method 从目标倒推预算。" },
+      { q: "制药公司向医生介绍新药，希望医生开处方。这主要是：", opts: ["拉式战略", "推式战略", "IMC", "公关"], a: 1, why: "把产品“推”给渠道/专业影响者，属于推式。" },
+      { q: "AIDA 模型的正确顺序是：", opts: ["注意 → 兴趣 → 欲望 → 行动", "兴趣 → 注意 → 行动 → 欲望", "欲望 → 注意 → 兴趣 → 行动", "注意 → 欲望 → 兴趣 → 行动"], a: 0, why: "Attention, Interest, Desire, Action。" },
+      { q: "PR 相对广告的最大优势是：", opts: ["更便宜", "可信度更高", "完全可控", "覆盖更广"], a: 1, why: "第三方媒体/公众背书带来更高可信度，但控制力较弱。" }
+    ],
+    summary: [
+      { k: "五工具", v: "广告、销售促进、人员销售、公关、数字。" },
+      { k: "IMC", v: "同一信息，所有触点一致。" },
+      { k: "推/拉", v: "推渠道 vs 拉消费者。" },
+      { k: "广告", v: "目标（告知/说服/提醒）+ 信息 + 媒体。" }
+    ],
+    checklist: [
+      "我能说出促销组合五种工具及各自优劣。",
+      "我能解释 IMC 的“一致性”要求。",
+      "我能判断一个策略是推式还是拉式。",
+      "我能说出四种广告预算方法。"
+    ]
+  },
+  {
+    n: 12,
+    part: 3,
+    en: "Personal Selling and Sales Promotion: Creating Value in Relationships",
+    zh: "人员销售与销售促进：在关系中创造价值",
+    pages: "教材第 376–407 页",
+    minutes: 45,
+    star: 2,
+    bigQ: "在数字时代，为什么“人对人”的销售仍然不可替代？",
+    oneLine: "人员销售卖的不是话术，而是信任：先诊断问题，再提供方案，最后长期跟进。",
+    objectives: [
+      { en: "Discuss the role of salespeople in creating value and building relationships.", zh: "讨论销售人员在创造价值与建立关系中的角色。" },
+      { en: "Identify and explain the six main salesforce management steps.", zh: "识别并解释销售队伍管理的六个主要步骤。" },
+      { en: "Discuss the personal selling process and relationship selling.", zh: "讨论人员销售流程与关系型销售。" },
+      { en: "Explain sales promotion objectives and tools.", zh: "解释销售促进的目标与工具。" }
+    ],
+    concepts: [
+      {
+        en: "Personal Selling", zh: "人员销售", star: 1,
+        def: "销售人员与顾客面对面/实时互动，通过双向沟通发现需求、提供方案、建立关系。",
+        detail: "优势：可定制信息、即时答疑、建立信任、处理复杂决策；劣势：单位成本高、覆盖有限。适合高价值、复杂、B2B 产品。",
+        example: "买二手车、企业软件、保险、房产，往往需要人员销售。",
+        trap: "把人员销售等同于“推销话术”。现代销售是“顾问式”的。"
+      },
+      {
+        en: "Salesforce Management", zh: "销售队伍管理（六步）", star: 2,
+        def: "设计销售队伍战略与结构 → 招募与选拔 → 培训 → 薪酬 → 监督与激励 → 评估。",
+        detail: "战略回答“卖什么、卖给谁、怎么卖”；结构分区域、产品、客户、复合型；薪酬常用“底薪+佣金+奖金”；评估看销量、利润、客户满意、回款。",
+        example: "医疗器械公司按医院类型分客户结构，销售薪酬 60% 底薪 + 40% 奖金。",
+        trap: "只按销量考核销售，会诱导短视与过度承诺。"
+      },
+      {
+        en: "Salesforce Structure", zh: "销售队伍结构", star: 1,
+        def: "区域型、产品型、客户型、复合型。",
+        detail: "区域型：每个销售负责一块地盘，简单、责任清晰；产品型：按产品线分，适合复杂产品；客户型：按行业/大客户分，适合 B2B；复合型：组合以上。",
+        example: "快消品按区域；软件公司按行业客户；多品牌集团按产品线。",
+        trap: "结构没有“最好”，只有“匹配战略与成本”。"
+      },
+      {
+        en: "The Selling Process", zh: "销售流程（七步）", star: 3,
+        def: "寻找与筛选潜在顾客 → 预先准备 → 接近 → 展示与演示 → 处理异议 → 成交 → 跟进。",
+        detail: "前两步决定“效率”，中间三步决定“转化”，最后两步决定“复购与关系”。关系型销售在每一步都问“这对客户的长期价值是什么”。",
+        example: "B2B 软件销售：筛出目标行业（ prospecting）→ 研究其业务（preapproach）→ 约见（approach）→ 演示方案（presentation）→ 处理“太贵了”（objections）→ 签约（close）→ 上线回访（follow-up）。",
+        trap: "把“处理异议”当“争辩”。异议是需求信号，不是攻击。"
+      },
+      {
+        en: "Relationship Selling", zh: "关系型销售", star: 2,
+        def: "以建立长期互利关系为目标，而非单次交易；强调理解客户业务、持续服务与信任。",
+        detail: "交易型销售关注“这次成交”；关系型销售关注“客户终身价值”。关系型销售更适合 B2B、高切换成本、长期服务。",
+        example: "企业咨询、设备维护合同、私人银行。",
+        trap: "把“关系”理解为“请客吃饭”。关系的基础是持续交付价值。"
+      },
+      {
+        en: "Sales Promotion", zh: "销售促进", star: 2,
+        def: "短期激励，鼓励试用或购买；面向消费者（样品、优惠券、返现、赠品、抽奖、试用）与渠道（折扣、折让、免费品、push money、展会）。",
+        detail: "销售促进能快速拉升销量、清库存、拉新，但过度使用会：训练顾客等折扣、损害品牌、挤压利润。要与品牌传播协调。",
+        example: "超市“买二送一”、化妆品小样、B2B 的季度返利。",
+        trap: "把销售促进当长期战略。它通常是短期工具。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：销售流程七步，最容易漏哪一步？",
+        why: "大家记得“展示、成交”，却常漏“预先准备”和“跟进”。前者决定专业度，后者决定复购。",
+        fix: "记“找、备、见、讲、疑、签、跟”。每步问一个动作：找谁？研究什么？怎么开场？讲什么价值？怎么回应？怎么推进？怎么交付？",
+        sentence: {
+          en: "Personal selling is the interpersonal part of the promotion mix, in which the company's sales force interacts with customers and prospects to build relationships and make sales.",
+          zh: "人员销售是促销组合中的人际部分，企业销售队伍与顾客及潜在顾客互动，以建立关系并促成销售。",
+          note: "prospects 是“潜在顾客”；interpersonal 强调“人对人”。"
+        }
+      },
+      {
+        q: "难点 2：关系型销售 = 不计成本地维系关系吗？",
+        why: "“关系”听起来像“对客户好”，但企业要盈利。无底线让利会把关系变成负担。",
+        fix: "关系型销售的判断标准是“长期价值交换”：客户获得方案价值，企业获得合理利润与复购。用 CLV 评估关系是否值得投入。"
+      }
+    ],
+    quiz: [
+      { q: "销售流程的正确顺序是：", opts: ["接近 → 寻找 → 展示 → 成交 → 跟进", "寻找与筛选 → 预先准备 → 接近 → 展示 → 处理异议 → 成交 → 跟进", "预先准备 → 寻找 → 成交 → 展示 → 跟进", "寻找 → 展示 → 接近 → 成交 → 跟进"], a: 1, why: "七步： prospecting、preapproach、approach、presentation、objections、close、follow-up。" },
+      { q: "销售队伍管理的第一步是：", opts: ["招募", "培训", "设计战略与结构", "评估"], a: 2, why: "先定战略与结构，再招人、培训、薪酬、激励、评估。" },
+      { q: "“买二送一”属于：", opts: ["广告", "公共关系", "销售促进", "人员销售"], a: 2, why: "短期激励属于 sales promotion。" },
+      { q: "关系型销售的核心是：", opts: ["单次成交最大化", "长期互利关系与客户终身价值", "压低价格", "频繁拜访"], a: 1, why: "关系型销售关注长期价值交换，而非单次交易。" },
+      { q: "只按销售额考核销售员，最可能导致：", opts: ["客户满意度上升", "短视行为与过度承诺", "销售成本下降", "品牌资产上升"], a: 1, why: "单一销量指标会诱导短视，需结合利润、满意、回款等。" }
+    ],
+    summary: [
+      { k: "角色", v: "顾问式：诊断需求 → 提供方案 → 建立信任。" },
+      { k: "管理六步", v: "结构、招募、培训、薪酬、激励、评估。" },
+      { k: "流程七步", v: "找、备、见、讲、疑、签、跟。" },
+      { k: "销售促进", v: "短期激励，慎防伤品牌。" }
+    ],
+    checklist: [
+      "我能按顺序说出销售流程七步。",
+      "我能说出销售队伍管理六步。",
+      "我能区分交易型与关系型销售。",
+      "我能列出三种消费者销售促进工具。"
+    ]
+  },
+  {
+    n: 13,
+    part: 3,
+    en: "Direct and Digital Marketing: Interactivity and Fulfilment",
+    zh: "直接与数字营销：互动与履约",
+    pages: "教材第 408–452 页",
+    minutes: 45,
+    star: 2,
+    bigQ: "当品牌可以“直接找到你”，营销的边界与底线在哪里？",
+    oneLine: "数字营销把“触达—互动—转化—留存”压缩成一个可测量的闭环，也让隐私与信任成为核心资产。",
+    objectives: [
+      { en: "Define direct and digital marketing and discuss its benefits.", zh: "定义直接与数字营销，并讨论其对买卖双方的好处。" },
+      { en: "Explain how companies use customer databases.", zh: "解释企业如何使用顾客数据库。" },
+      { en: "Describe digital marketing tools and content strategies.", zh: "描述数字营销工具与内容战略。" },
+      { en: "Discuss public policy issues in direct and digital marketing.", zh: "讨论直接与数字营销中的公共政策问题。" }
+    ],
+    concepts: [
+      {
+        en: "Direct & Digital Marketing", zh: "直接与数字营销", star: 1,
+        def: "直接营销是与 carefully targeted 的个体顾客直接连接；数字营销通过数字设备与平台互动。",
+        detail: "直接营销：目录、直邮、电话、电视直销；数字营销：网站、搜索、展示广告、邮件、社交媒体、移动应用。两者常融合为“direct-digital”。",
+        example: "一封个性化邮件（直接）+ 再营销广告（数字）组合。",
+        trap: "把“数字营销”只当“投广告”。它包括自有媒体、 earned media 与转化优化。"
+      },
+      {
+        en: "Customer Database & CLV", zh: "顾客数据库与顾客终身价值", star: 2,
+        def: "顾客数据库是有关个体顾客的详细信息集合；CLV 是一个顾客一生带来的净利润现值。",
+        detail: "数据库用于：细分、个性化、交叉销售、流失预警。CLV = 平均客单价 × 购买频次 × 留存年限 × 利润率（简化）。获取一个新客的成本通常高于留住老客。",
+        example: "Netflix 用观看数据做推荐与留存；超市会员卡用购买记录做优惠。",
+        trap: "把“数据库大”当“价值高”。数据质量、可用性、合规性更重要。"
+      },
+      {
+        en: "Digital Marketing Tools", zh: "数字营销工具", star: 1,
+        def: "网站与 App、搜索营销（SEO/SEM）、展示与程序化广告、邮件、社交媒体、移动与位置营销。",
+        detail: "各工具有不同漏斗位置：搜索捕捉“已有需求”，展示/社交创造“认知”，邮件/App 做“留存与复购”。",
+        example: "澳洲消费者用 Google 搜索“best coffee beans”，品牌靠 SEO 与评价截流。",
+        trap: "所有预算都投“转化”，忽略上游认知。"
+      },
+      {
+        en: "Content, Native, Influencer & SEO", zh: "内容、原生广告、网红与 SEO", star: 2,
+        def: "内容营销用有价值的内容吸引并留住顾客；原生广告与平台内容形式一致；网红营销借创作者信任；SEO 优化自然搜索排名。",
+        detail: "内容营销的核心是“先给价值，再要转化”。原生广告要可识别（不能伪装成编辑内容）。网红要匹配受众与价值观，避免虚假种草。",
+        example: "Bunnings 的 DIY 教程视频（内容）；小红书/Instagram 的测评（网红）；品牌博客的“如何选床垫”（SEO）。",
+        trap: "把“原生广告”当“软文”且不披露。澳洲要求广告可识别。"
+      },
+      {
+        en: "Social Media & C2C", zh: "社交媒体与顾客间互动", star: 2,
+        def: "社交媒体让顾客之间（C2C）、顾客与企业（C2B）直接互动，形成 UGC、口碑与社群。",
+        detail: "品牌不能完全控制叙事：一条差评可能放大。要参与、回应、建立社群，而不是只做广播。",
+        example: "澳洲航空的社交媒体客服、#Metoo 式的品牌危机。",
+        trap: "把社交媒体当“免费广告牌”。它需要运营与回应。"
+      },
+      {
+        en: "Privacy, Ethics & Regulation", zh: "隐私、伦理与监管", star: 2,
+        def: "直接与数字营销受隐私法、反垃圾信息法、消费者法约束；伦理要求透明、同意、可退出。",
+        detail: "澳洲：Privacy Act、Australian Privacy Principles、Spam Act、ACCC 执法。风险：垃圾邮件、欺骗性订阅、数据泄露、精准操纵。",
+        example: "未经同意发送营销短信，可能违反 Spam Act；隐藏的“取消订阅”按钮会被监管处罚。",
+        trap: "认为“B2B 邮件不受反垃圾法约束”。Spam Act 同样适用。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：CLV 怎么算、怎么用？",
+        why: "公式不复杂，但容易把“收入”当“利润”、把“年限”拍脑袋。CLV 的用途是“决定获取成本上限”与“该留谁”。",
+        fix: "简化式：CLV ≈ 年均利润 × 平均留存年数。若获客成本 > CLV，模式不成立。提高 CLV 的三条路：提高客单、提高频次、延长留存。",
+        sentence: {
+          en: "Direct marketing is direct connections with carefully targeted individual consumers to both obtain an immediate response and cultivate lasting customer relationships.",
+          zh: "直接营销是与精心选定的个体消费者建立直接联系，既获得即时回应，也培养持久顾客关系。",
+          note: "carefully targeted 是“精心定位的”；cultivate 是“培养”。"
+        }
+      },
+      {
+        q: "难点 2：隐私合规为什么是营销问题，而不只是法务问题？",
+        why: "很多同学把隐私当“法律约束”，但在数字营销里，信任就是转化率：过度收集、暗黑模式、难以退订会直接伤害品牌与留存。",
+        fix: "记住三原则：知情（说清用途）、同意（具体、可撤回）、最小必要（只收需要的）。违反的代价是罚款 + 信任流失 + 平台限流。"
+      }
+    ],
+    quiz: [
+      { q: "下列哪项属于“直接营销”而非“数字营销”？", opts: ["搜索广告", "电子邮件", "直邮目录", "社交媒体帖子"], a: 2, why: "直邮目录是传统直接营销；其余为数字渠道。" },
+      { q: "CLV 指的是：", opts: ["一次购买的收入", "顾客一生带来的净利润现值", "广告点击成本", "客户数量"], a: 1, why: "Customer Lifetime Value 是终身净利润的现值。" },
+      { q: "品牌写一篇“如何选床垫”的指南，靠搜索获得流量。这属于：", opts: ["内容营销 + SEO", "销售促进", "人员销售", "公关危机"], a: 0, why: "有价值的内容 + 自然搜索优化。" },
+      { q: "网红营销最大的风险是：", opts: ["成本太低", "受众不匹配或虚假种草损害信任", "无法测量", "平台不允许"], a: 1, why: "匹配度与真实性是网红营销的关键风险。" },
+      { q: "澳洲针对未经同意发送营销邮件/短信的法律主要是：", opts: ["Spam Act", "Corporations Act", "Fair Work Act", "Privacy Act only"], a: 0, why: "Spam Act 规范商业电子信息的发送与同意。" }
+    ],
+    summary: [
+      { k: "模型", v: "触达 → 互动 → 转化 → 留存，全链路可测。" },
+      { k: "数据库", v: "细分、个性化、交叉销售、流失预警。" },
+      { k: "内容", v: "先给价值，再要转化；广告要可识别。" },
+      { k: "底线", v: "知情、同意、最小必要、可退出。" }
+    ],
+    checklist: [
+      "我能区分直接营销与数字营销。",
+      "我能用简化公式估算 CLV。",
+      "我能说出内容营销、原生广告、SEO 的差别。",
+      "我能说出澳洲数字营销的三部关键法律。"
+    ]
+  },
+  {
+    n: 14,
+    part: 4,
+    en: "Sustainable Marketing: Social Responsibility, Ethics and Legal Compliance",
+    zh: "可持续营销：社会责任、伦理与法律合规",
+    pages: "教材第 454–487 页",
+    minutes: 40,
+    star: 2,
+    bigQ: "营销让社会更好，还是更糟？企业如何在利润与责任之间取得长期平衡？",
+    oneLine: "可持续营销不是“做好事”，而是“用不损害未来的方式创造顾客价值”——这既是底线，也是长期竞争力。",
+    objectives: [
+      { en: "Define sustainable marketing and discuss its importance.", zh: "定义可持续营销并讨论其重要性。" },
+      { en: "Identify the main social criticisms of marketing.", zh: "识别对营销的主要社会批评。" },
+      { en: "Define consumerism and environmentalism and link them to strategy.", zh: "定义消费者主义与环保主义，并联系营销战略。" },
+      { en: "Discuss the principles of sustainable marketing and legal compliance.", zh: "讨论可持续营销的原则与法律合规。" }
+    ],
+    concepts: [
+      {
+        en: "Sustainable Marketing", zh: "可持续营销", star: 2,
+        def: "在满足当前顾客与企业需要的同时，保护或增强后代满足其需要的能力。",
+        detail: "三个维度：环境（资源、排放）、社会（公平、社区、劳工）、经济（长期盈利）。它要求把“外部性”内部化，而不是把成本转嫁给社会。",
+        example: "Patagonia 的“不要买这件夹克”广告，反而强化了品牌信任与长期价值。",
+        trap: "把可持续营销当“慈善”或“公关”。它要进入产品、供应链与商业模式。"
+      },
+      {
+        en: "Social Criticisms of Marketing", zh: "对营销的社会批评", star: 2,
+        def: "高价格、欺骗性做法、高压销售、劣质/不安全产品、计划性淘汰、对弱势群体的差服务、文化污染。",
+        detail: "批评的核心是“营销是否损害消费者福利与社会福利”。企业回应不能只靠公关，而要改产品、定价、传播与渠道。",
+        example: "快时尚的“计划性淘汰”与劳工问题；垃圾食品针对儿童的广告。",
+        trap: "把批评都当“误解”。有些批评指向真实的外部性。"
+      },
+      {
+        en: "Consumerism", zh: "消费者主义", star: 2,
+        def: "有组织的消费者运动，旨在增强消费者相对于卖方的权利与力量。",
+        detail: "消费者权利：安全、知情、选择、被倾听、赔偿、消费者教育。消费者主义推动立法（产品安全、标签、广告真实性）与企业自律。",
+        example: "澳洲竞争与消费者委员会（ACCC）对虚假折扣、误导性健康声称的执法。",
+        trap: "把消费者主义当“抵制消费”。它争的是权利与信息对称。"
+      },
+      {
+        en: "Environmentalism", zh: "环保主义", star: 2,
+        def: "有组织的运动，旨在保护并改善人们的生活环境。",
+        detail: "关注：污染、资源耗竭、气候、废弃物、生物多样性。企业策略：绿色产品、循环设计、供应链减排、透明披露。风险：漂绿。",
+        example: "澳洲超市禁塑、可再生能源承诺、碳标签。",
+        trap: "把“绿色营销”当“环保口号”。要看全生命周期，而不是包装颜色。"
+      },
+      {
+        en: "Principles of Sustainable Marketing", zh: "可持续营销的原则", star: 1,
+        def: "消费者导向、顾客价值、创新、使命感、社会营销观念。",
+        detail: "与“营销观念”一脉相承：真正理解顾客与社会的长期需要，用创新提供价值，而不是用短期的销售技巧透支信任。",
+        example: "把“耐用、可修、可回收”做成产品核心，而不是附加卖点。",
+        trap: "认为可持续=牺牲利润。长期看，它降低监管与声誉风险、提升忠诚。"
+      },
+      {
+        en: "Ethics & Legal Compliance", zh: "伦理与法律合规", star: 2,
+        def: "营销必须遵守消费者法、竞争法、隐私法、广告法等；伦理标准往往高于法律底线。",
+        detail: "澳洲《竞争与消费者法》（ACL）禁止误导性行为、虚假陈述、不合理合同条款；ACCC 执法。伦理问题包括：针对儿童、利用认知偏差、暗黑模式、数据操纵。",
+        example: "“原价 $199，现价 $99”若原价从未真实执行，可能构成误导性定价。",
+        trap: "认为“合法=合乎伦理”。法律是底线，伦理要求更高。"
+      }
+    ],
+    hard: [
+      {
+        q: "难点 1：可持续营销 vs 绿色营销 vs 漂绿",
+        why: "三个词都带“绿”，但：可持续营销是整体战略（环境+社会+经济）；绿色营销是具体产品/传播；漂绿是虚假或夸大的环保声称。",
+        fix: "判断顺序：有没有真实的改变（产品/供应链）？有没有数据与第三方验证？有没有披露局限？三者缺一，容易变成漂绿。",
+        sentence: {
+          en: "Sustainable marketing calls for socially and environmentally responsible actions that meet the present needs of consumers and businesses while also preserving or enhancing the ability of future generations to meet their needs.",
+          zh: "可持续营销要求采取对社会与环境负责的行动，在满足当前消费者与企业需要的同时，保护或增强后代满足其需要的能力。",
+          note: "calls for 是“要求、呼吁”；preserving or enhancing 是“保护或增强”。"
+        }
+      },
+      {
+        q: "难点 2：消费者主义 vs 环保主义，别混",
+        why: "两者都是“消费者行动”，但诉求不同：消费者主义争“消费者权利与信息”，环保主义争“环境与后代”。",
+        fix: "消费者主义关键词：安全、知情、选择、被倾听、赔偿；环保主义关键词：污染、资源、气候、废弃物、生物多样性。案例里看“谁在抗议、抗议什么”。"
+      }
+    ],
+    quiz: [
+      { q: "可持续营销的定义强调：", opts: ["只满足当前顾客", "满足当前需要的同时不损害后代满足其需要的能力", "最大化短期利润", "只做环保产品"], a: 1, why: "核心是代际公平：当前与未来需要的平衡。" },
+      { q: "“计划性淘汰”属于：", opts: ["对营销的社会批评之一", "可持续营销原则", "消费者主义", "绿色营销"], a: 0, why: "计划性淘汰是产品过早过时、诱导重复购买的批评。" },
+      { q: "消费者主义主要关注：", opts: ["保护环境", "增强消费者权利与力量", "提高企业利润", "减少广告"], a: 1, why: "consumerism 是有组织的消费者运动，争取权利与信息对称。" },
+      { q: "企业宣称“环保”但无实质改进，被称为：", opts: ["绿色营销", "漂绿", "社会责任", "循环经济"], a: 1, why: "greenwashing 是虚假或夸大的环保声称。" },
+      { q: "澳洲禁止误导性广告与虚假原价的主要法律是：", opts: ["Privacy Act", "Competition and Consumer Act", "Spam Act", "Corporations Act"], a: 1, why: "ACL 是《竞争与消费者法》的一部分，禁止误导性行为。" }
+    ],
+    summary: [
+      { k: "定义", v: "满足当代需要，不损害后代需要。" },
+      { k: "批评", v: "高价、欺骗、高压、劣质、淘汰、文化污染。" },
+      { k: "两运动", v: "消费者主义（权利）vs 环保主义（环境）。" },
+      { k: "合规", v: "ACL/ACCC：不误导、不虚假、可验证。" }
+    ],
+    checklist: [
+      "我能用一句话定义可持续营销。",
+      "我能列出至少五条对营销的社会批评。",
+      "我能区分消费者主义与环保主义。",
+      "我能解释漂绿的判断标准。"
+    ]
+  }
+);
+
+DATA.extras = [
+  { en: "Marketing Myopia", zh: "营销近视症", def: "只关注现有产品而非顾客真正需要，导致错失市场机会。", ch: 1 },
+  { en: "Strategic Business Unit (SBU)", zh: "战略业务单位", def: "企业内具有独立使命、目标、资源与竞争者的业务单元。", ch: 2 },
+  { en: "PESTLE", zh: "宏观环境分析框架", def: "政治、经济、社会、技术、环境、法律六类宏观力量的分析工具。", ch: 3 },
+  { en: "Focus Group", zh: "焦点小组", def: "由 6–10 名目标顾客组成、由主持人引导的定性研究方法。", ch: 4 },
+  { en: "Ethnography", zh: "民族志/观察研究", def: "研究者进入消费者真实生活场景，长期观察其行为与文化。", ch: 4 },
+  { en: "Probability Sample", zh: "概率抽样", def: "总体中每个成员都有已知被抽中概率的抽样方法。", ch: 4 },
+  { en: "Cognitive Dissonance", zh: "认知失调", def: "购买后对选择产生怀疑的不适感，营销者可用信息与售后减少它。", ch: 5 },
+  { en: "Buying Centre", zh: "采购中心", def: "企业购买决策中共同参与的所有人员，包括使用者、影响者、采购者、决策者、把关者。", ch: 5 },
+  { en: "Value Proposition", zh: "价值主张", def: "企业承诺为目标顾客提供的完整利益组合，是定位的核心。", ch: 6 },
+  { en: "Positioning Map", zh: "定位图", def: "用两个关键属性展示品牌与竞争者在顾客心中相对位置的图。", ch: 6 },
+  { en: "Brand Extension", zh: "品牌延伸", def: "用现有品牌名进入新品类，可借力但可能稀释品牌联想。", ch: 7 },
+  { en: "Planned Obsolescence", zh: "计划性淘汰", def: "让产品在短期内过时或失效，以促使重复购买的做法。", ch: 14 },
+  { en: "Greenwashing", zh: "漂绿", def: "企业虚假或夸大环保声称，误导消费者。", ch: 14 },
+  { en: "Price Fixing", zh: "价格合谋", def: "竞争者之间协议固定价格，违反竞争法。", ch: 9 },
+  { en: "Loss Leader", zh: "亏损引流品", def: "以低于成本的价格吸引顾客进店，带动其他商品销售。", ch: 9 },
+  { en: "Bait-and-Switch", zh: "诱饵调包", def: "以诱人价格宣传，再以缺货等理由引导购买更贵产品的欺骗行为。", ch: 9 },
+  { en: "Click-Through Rate (CTR)", zh: "点击率", def: "点击广告次数 ÷ 展示次数，衡量数字广告吸引力。", ch: 13 },
+  { en: "Conversion Rate", zh: "转化率", def: "完成目标行为（购买、注册）的人数 ÷ 触达人数。", ch: 13 },
+  { en: "Search Engine Optimisation (SEO)", zh: "搜索引擎优化", def: "通过内容与技术优化，提高品牌在自然搜索结果中的排名。", ch: 13 }
+];
+
+</script>
+<script>
+/* ================= POM 预习系统 · 应用逻辑 ================= */
+(function () {
+  "use strict";
+
+  const KEY = "pom_state_v3";
+  const INTERVALS = [0, 1, 3, 7, 16, 35, 75];
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- 数据索引 ---------- */
+  const CH = DATA.chapters;
+  const byN = {};
+  CH.forEach((c) => (byN[c.n] = c));
+  const ALL = [];
+  CH.forEach((c) => c.concepts.forEach((k, i) => ALL.push({ ch: c.n, i, c, key: "c" + c.n + "-" + i })));
+  const TOTAL = ALL.length;
+  const STAR = { 1: "基础", 2: "重点", 3: "难点" };
+
+  /* ---------- 状态 ---------- */
+  const defaultState = () => ({
+    v: 3,
+    concepts: {},
+    chapters: {},
+    wrong: [],
+    activity: {},
+    newToday: {},
+    streak: { last: null, count: 0 },
+    settings: { goal: 10, lang: "both" },
+    lastChapter: null
+  });
+  let S = load();
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return defaultState();
+      const s = JSON.parse(raw);
+      if (!s || s.v !== 3) return defaultState();
+      return Object.assign(defaultState(), s, { settings: Object.assign(defaultState().settings, s.settings || {}) });
+    } catch (e) {
+      return defaultState();
+    }
+  }
+  let storageWarned = false;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) {
+      if (!storageWarned) { storageWarned = true; try { toast("本地存储不可用，进度无法保存"); } catch (_) {} }
+    }
+  }
+
+  /* ---------- 日期 ---------- */
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmt(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function today() { return fmt(new Date()); }
+  function parse(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); }
+  function addDays(s, n) { const d = parse(s); d.setDate(d.getDate() + n); return fmt(d); }
+  function prettyDate(s) {
+    if (!s) return "—";
+    const d = parse(s);
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  }
+
+  /* ---------- 概念 / 进度 ---------- */
+  function srs(key) { return S.concepts[key]; }
+  function ensureSRS(key) {
+    if (!S.concepts[key]) S.concepts[key] = { lv: 0, due: today(), seen: today(), reps: 0, lapses: 0 };
+    return S.concepts[key];
+  }
+  function dueList() {
+    const t = today();
+    return ALL.filter((x) => {
+      const e = S.concepts[x.key];
+      return e && e.due <= t;
+    });
+  }
+  function newRemaining() {
+    const used = S.newToday[today()] || 0;
+    return Math.max(0, S.settings.goal - used);
+  }
+  function chapterSeen(n) {
+    const c = byN[n];
+    return c.concepts.filter((_, i) => S.concepts["c" + n + "-" + i]).length;
+  }
+  function chapterPct(n) {
+    return Math.round((chapterSeen(n) / byN[n].concepts.length) * 100);
+  }
+  function mastered() { return ALL.filter((x) => S.concepts[x.key] && S.concepts[x.key].lv >= 3).length; }
+  function studied() { return ALL.filter((x) => S.concepts[x.key]).length; }
+  function completedChapters() { return CH.filter((c) => S.chapters[c.n] && S.chapters[c.n].completed).length; }
+  function nextChapter() {
+    const c = CH.find((x) => !(S.chapters[x.n] && S.chapters[x.n].completed));
+    return c ? c.n : 1;
+  }
+  function touch() {
+    const t = today();
+    S.activity[t] = (S.activity[t] || 0) + 1;
+    if (S.streak.last !== t) {
+      S.streak.count = S.streak.last === addDays(t, -1) ? S.streak.count + 1 : 1;
+      S.streak.last = t;
+    }
+    save();
+  }
+  function chapterState(n) {
+    if (!S.chapters[n]) S.chapters[n] = { completed: false, quizBest: null, checks: [] };
+    if (!S.chapters[n].checks) S.chapters[n].checks = [];
+    return S.chapters[n];
+  }
+
+  /* ---------- 图标 ---------- */
+  const I = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+    review: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>',
+    quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 1.5.7 2.5 1.5 3C10 8 12 6 12 3Z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8m0 0 5 5m-5-5-5 5"/><path d="M4 4h16"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2Z"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>'
+  };
+
+  /* ---------- 侧栏 / 顶栏 ---------- */
+  function buildSidebar() {
+    const parts = DATA.parts.map((p) => {
+      const links = p.chapters.map((n) => {
+        const c = byN[n];
+        return '<a class="chapter-link" data-nav href="#/chapter/' + n + '" data-ch="' + n + '"><span class="n">' + n + "</span><span>" + esc(c.en.split(":")[0]) + '<span class="zh">' + esc(c.zh) + "</span></span></a>";
+      }).join("");
+      return (
+        '<div class="part-block">' +
+        '<button class="part-title" data-act="toggle-part" data-p="' + p.n + '"><span class="num">' + p.n + "</span><span>" + esc(p.zh) + "</span></button>" +
+        '<div class="part-chapters" id="part-' + p.n + '">' + links + "</div></div>"
+      );
+    }).join("");
+
+    $("#sidebar").innerHTML =
+      '<div class="brand"><div class="brand-mark">POM</div><div><div class="brand-title">Principles of Marketing</div><div class="brand-sub">MKTG10001 · 预习系统</div></div></div>' +
+      '<nav><div class="nav-label">学习</div>' +
+      '<a class="nav-item" data-nav href="#/home">' + I.home + "<span>今日学习</span></a>" +
+      '<a class="nav-item" data-nav href="#/map">' + I.map + "<span>单元地图</span></a>" +
+      '<a class="nav-item" data-nav href="#/review">' + I.review + '<span>间隔复习</span><span class="count" id="dueCount">0</span></a>' +
+      '<a class="nav-item" data-nav href="#/quiz">' + I.quiz + "<span>自测中心</span></a>" +
+      '<a class="nav-item" data-nav href="#/wrong">' + I.spark + "<span>错题本</span></a>" +
+      '<div class="nav-label">工具</div>' +
+      '<a class="nav-item" data-nav href="#/glossary">' + I.book + "<span>中英术语表</span></a>" +
+      '<a class="nav-item" data-nav href="#/method">' + I.layers + "<span>学习方法</span></a>" +
+      '<a class="nav-item" data-nav href="#/settings">' + I.gear + "<span>设置与数据</span></a>" +
+      '<div class="nav-label">教材单元</div>' + parts +
+      "</nav>" +
+      '<div class="sidebar-foot"><b>4 个单元 · 14 章</b><br>按教材顺序预习，配合间隔复习使用。</div>';
+  }
+
+  function buildTopbar() {
+    $("#topbar").innerHTML =
+      '<button class="icon-btn menu-btn" data-act="drawer" aria-label="菜单">' + I.menu + "</button>" +
+      '<div class="crumb" id="crumb"></div>' +
+      '<div class="top-actions">' +
+      '<button class="icon-btn" data-act="search" aria-label="搜索术语">' + I.search + "</button>" +
+      '<span class="chip flame" title="连续学习天数">' + I.flame + '<b id="streakN">0</b> 天</span>' +
+      "</div>";
+  }
+
+  function updateChrome(active) {
+    $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === active));
+    const d = dueList().length;
+    const el = $("#dueCount");
+    if (el) { el.textContent = d; el.style.display = d ? "" : "none"; }
+    const sn = $("#streakN");
+    if (sn) sn.textContent = S.streak.count || 0;
+  }
+
+  function setCrumb(html) { $("#crumb").innerHTML = html; }
+
+  /* ---------- 路由 ---------- */
+  let chapterTab = "overview";
+  let review = null;
+  let quiz = null;
+
+  function parseHash() {
+    const h = (location.hash || "#/home").replace(/^#\/?/, "");
+    const seg = h.split("/").filter(Boolean);
+    return { page: seg[0] || "home", a: seg[1], b: seg[2] };
+  }
+
+  function render() {
+    const r = parseHash();
+    $("#sidebar").classList.remove("open");
+    $("#scrim").classList.remove("show");
+    window.scrollTo(0, 0);
+
+    if (r.page === "chapter") {
+      const n = Number(r.a) || 1;
+      chapterTab = r.b || "overview";
+      renderChapter(n);
+      setCrumb('<span>第 ' + n + " 章</span><b>" + esc(byN[n].zh) + "</b>");
+      updateChrome("#/chapter/" + n);
+      return;
+    }
+    if (r.page === "quiz" && r.a) {
+      renderQuizPage(r.a);
+      setCrumb('<span>自测中心</span><b>' + (r.a === "mixed" ? "综合挑战" : r.a === "wrong" ? "错题重练" : "第 " + r.a + " 章") + "</b>");
+      updateChrome("#/quiz");
+      return;
+    }
+    const routes = {
+      home: [renderHome, "今日学习"],
+      map: [renderMap, "单元地图"],
+      review: [renderReview, "间隔复习"],
+      quiz: [renderQuizHome, "自测中心"],
+      wrong: [renderWrong, "错题本"],
+      glossary: [renderGlossary, "中英术语表"],
+      method: [renderMethod, "学习方法"],
+      settings: [renderSettings, "设置与数据"]
+    };
+    const route = routes[r.page] || routes.home;
+    route[0]();
+    setCrumb("<span>MKTG10001</span><b>" + route[1] + "</b>");
+    updateChrome("#/" + (routes[r.page] ? r.page : "home"));
+  }
+
+  /* ---------- 首页 ---------- */
+  function ring(pct, label) {
+    const R = 34, C = 2 * Math.PI * R;
+    const off = C - (C * Math.min(100, pct)) / 100;
+    return (
+      '<div class="ring-wrap"><svg width="84" height="84"><circle class="ring-bg" cx="42" cy="42" r="' + R + '" stroke-width="7"/>' +
+      '<circle class="ring-fg" cx="42" cy="42" r="' + R + '" stroke-width="7" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '"/></svg>' +
+      '<div class="ring-txt">' + label + "</div></div>"
+    );
+  }
+
+  function renderHome() {
+    const due = dueList().length;
+    const newLeft = newRemaining();
+    const nextN = nextChapter();
+    const pct = Math.round((mastered() / TOTAL) * 100);
+    const units = DATA.parts.map((p) => {
+      const chs = p.chapters;
+      const seen = chs.reduce((s, n) => s + chapterSeen(n), 0);
+      const tot = chs.reduce((s, n) => s + byN[n].concepts.length, 0);
+      const pp = Math.round((seen / tot) * 100);
+      return (
+        '<a class="card unit-card" href="#/map">' +
+        '<span class="big-num">0' + p.n + "</span>" +
+        '<span class="tag coral">Unit ' + p.n + "</span>" +
+        "<h3>" + esc(p.zh) + "</h3>" +
+        '<div class="zh">' + esc(p.en) + "</div>" +
+        '<div class="chapters">' + chs.map((n) => "Ch." + n).join(" · ") + "</div>" +
+        '<div class="u-prog"><i style="width:' + pp + '%"></i></div>' +
+        "</a>"
+      );
+    }).join("");
+
+    const rows = CH.map((c) => {
+      const p = chapterPct(c.n);
+      return (
+        '<a class="chapter-row" href="#/chapter/' + c.n + '">' +
+        '<span class="n">' + c.n + "</span>" +
+        '<span class="t"><b>' + esc(c.en.split(":")[0]) + "</b><span>" + esc(c.zh) + "</span></span>" +
+        '<span class="stars" title="难度">' + "★".repeat(c.star) + "</span>" +
+        '<span class="bar"><i style="width:' + p + '%"></i></span>' +
+        '<span class="pct">' + p + "%</span></a>"
+      );
+    }).join("");
+
+    $("#view").innerHTML =
+      '<div class="page">' +
+      '<div class="hero">' +
+      '<div class="hero-main">' +
+      '<div class="kicker">' + esc(DATA.meta.course) + " · 预习模式</div>" +
+      "<h1>把厚书读薄，<br>再把薄书读厚。</h1>" +
+      "<p>14 章拆成概念卡、难点注解与自测题。每天 25 分钟：先回忆，再学习，最后用间隔复习把知识留住。</p>" +
+      '<div class="hero-actions">' +
+      '<a class="btn btn-primary btn-lg" href="#/chapter/' + nextN + '">开始第 ' + nextN + " 章 " + I.arrow + "</a>" +
+      '<a class="btn btn-ghost btn-lg" style="color:#F2EADA;border-color:rgba(242,234,218,.3)" href="#/method">先看学习方法</a>' +
+      "</div>" +
+      '<div class="hero-stats"><span>4 个单元</span><span>14 章</span><span>' + TOTAL + " 张概念卡</span><span>" + CH.reduce((s, c) => s + c.quiz.length, 0) + " 道自测题</span><span>间隔复习内置</span></div>" +
+      "</div>" +
+      '<div class="hero-side">' +
+      '<div class="card stat-card">' + ring(pct, pct + "%") +
+      '<div><div class="stat-num">' + mastered() + " / " + TOTAL + '</div><div class="stat-lab">已掌握概念（复习 3 级以上）</div>' +
+      '<div class="stat-lab" style="margin-top:6px">已学习 ' + studied() + " · 完成 " + completedChapters() + " 章</div></div></div>" +
+      '<div class="card pad"><div class="spread"><b style="font-size:13.5px">今日计划</b><span class="tiny muted">' + prettyDate(today()) + "</span></div>" +
+      '<div class="today-list">' +
+      '<div class="today-item"><span class="ico" style="background:var(--coral-soft);color:var(--coral-dark)">' + I.review + "</span><div><b>复习到期卡片</b><span>" + (due ? due + " 张待复习" : "今天没有到期") + '</span></div><a class="btn btn-soft go" href="#/review">去复习</a></div>' +
+      '<div class="today-item"><span class="ico" style="background:var(--teal-soft);color:var(--teal)">' + I.book + '</span><div><b>学习新章节</b><span>第 ' + nextN + " 章 · 还可学 " + newLeft + ' 张新卡</span></div><a class="btn btn-soft go" href="#/chapter/' + nextN + '">去学习</a></div>' +
+      '<div class="today-item"><span class="ico" style="background:var(--gold-soft);color:#7A5716">' + I.quiz + '</span><div><b>综合小测</b><span>10 题 · 交错练习</span></div><a class="btn btn-soft go" href="#/quiz/mixed">去测试</a></div>' +
+      "</div></div></div></div>" +
+
+      '<div class="section-head"><div><h2>四个单元，一条主线</h2><div class="sub">教材按“定义 → 理解 → 设计 → 延伸”展开，先看地图再进章节。</div></div><a class="btn btn-ghost" href="#/map">查看完整地图</a></div>' +
+      '<div class="grid g4">' + units + "</div>" +
+
+      '<div class="section-head"><div><h2>章节进度</h2><div class="sub">按顺序学，也可以在侧栏跳转。</div></div></div>' +
+      '<div class="card" style="overflow:hidden">' + rows + "</div>" +
+
+      '<div class="section-head"><div><h2>学习热力图</h2><div class="sub">过去 12 个月，每一次复习与自测都会留下痕迹。</div></div></div>' +
+      '<div class="card pad">' + heatmap() +
+      '<div class="heat-legend">少 <span class="heat-cell" data-l="0"></span><span class="heat-cell" data-l="1"></span><span class="heat-cell" data-l="2"></span><span class="heat-cell" data-l="3"></span><span class="heat-cell" data-l="4"></span> 多</div></div>' +
+      "</div>";
+  }
+
+  function heatmap() {
+    const weeks = 52, todayD = parse(today());
+    const end = new Date(todayD);
+    const start = new Date(todayD);
+    start.setDate(start.getDate() - (weeks * 7 - 1));
+    // 对齐到周日
+    start.setDate(start.getDate() - start.getDay());
+    let cols = "";
+    const cur = new Date(start);
+    for (let w = 0; w < weeks + 1; w++) {
+      let col = '<div class="heat-col">';
+      for (let d = 0; d < 7; d++) {
+        const ds = fmt(cur);
+        const v = S.activity[ds] || 0;
+        const lv = v === 0 ? 0 : v <= 2 ? 1 : v <= 5 ? 2 : v <= 9 ? 3 : 4;
+        col += '<span class="heat-cell" data-l="' + lv + '" title="' + ds + " · " + v + ' 次"></span>';
+        cur.setDate(cur.getDate() + 1);
+      }
+      col += "</div>";
+      cols += col;
+      if (cur > todayD) break;
+    }
+    return '<div class="heat">' + cols + "</div>";
+  }
+
+  /* ---------- 地图 ---------- */
+  function renderMap() {
+    const blocks = DATA.parts.map((p) => {
+      const cards = p.chapters.map((n) => {
+        const c = byN[n];
+        return (
+          '<a class="card pad" href="#/chapter/' + n + '" style="display:block">' +
+          '<div class="row" style="justify-content:space-between"><span class="tag line">Ch.' + n + '</span><span class="stars">' + "★".repeat(c.star) + "</span></div>" +
+          '<h3 style="margin-top:10px;font-family:var(--serif);font-size:16px">' + esc(c.en.split(":")[0]) + "</h3>" +
+          '<div class="small muted" style="margin-top:4px">' + esc(c.zh) + "</div>" +
+          '<div class="ch-progress" style="margin-top:14px"><span class="bar"><i style="width:' + chapterPct(n) + '%"></i></span><span>' + chapterPct(n) + "%</span></div>" +
+          "</a>"
+        );
+      }).join("");
+      return (
+        '<section style="margin-bottom:34px">' +
+        '<div class="spread" style="align-items:flex-start;margin-bottom:12px"><div>' +
+        '<div class="eyebrow">Unit ' + p.n + " · " + p.chapters.length + " 章</div>" +
+        '<h2 style="font-family:var(--serif);font-size:25px">' + esc(p.zh) + "</h2>" +
+        '<div class="small muted" style="max-width:640px;margin-top:6px">' + esc(p.blurb) + "</div></div>" +
+        '<span class="tag teal">' + esc(p.en) + "</span></div>" +
+        '<div class="grid g3">' + cards + "</div></section>"
+      );
+    }).join("");
+    $("#view").innerHTML =
+      '<div class="page"><div class="page-head"><div class="eyebrow">Study Map</div><h1>单元地图</h1>' +
+      '<div class="page-sub">教材 4 个部分、14 章。每一章都是“一个核心问题 + 一组概念 + 一次自测”，建议按顺序推进。</div></div>' + blocks + "</div>";
+  }
+
+  /* ---------- 章节 ---------- */
+  function renderChapter(n) {
+    const c = byN[n];
+    const p = chapterPct(n);
+    const tabs = [
+      ["overview", "概览"],
+      ["concepts", "概念卡 " + c.concepts.length],
+      ["hard", "难点注解 " + c.hard.length],
+      ["quiz", "自测"],
+      ["summary", "总结"]
+    ].map(([id, label]) => '<button class="tab' + (chapterTab === id ? " active" : "") + '" data-act="tab" data-tab="' + id + '">' + label + "</button>").join("");
+
+    let body = "";
+    if (chapterTab === "overview") body = viewOverview(c);
+    else if (chapterTab === "concepts") body = viewConcepts(c);
+    else if (chapterTab === "hard") body = viewHard(c);
+    else if (chapterTab === "quiz") body = viewQuizIntro(c);
+    else body = viewSummary(c);
+
+    $("#view").innerHTML =
+      '<div class="page">' +
+      '<div class="ch-head"><div class="ch-num">' + (n < 10 ? "0" + n : n) + "</div>" +
+      '<div class="ch-titles"><div class="tag coral">Unit ' + c.part + " · 第 " + n + " 章</div>" +
+      '<div class="en" style="margin-top:8px">' + esc(c.en) + "</div>" +
+      '<div class="zh">' + esc(c.zh) + "</div>" +
+      '<div class="ch-meta"><span class="tag line">' + esc(c.pages) + "</span><span class=\"tag line\">约 " + c.minutes + ' 分钟</span><span class="tag gold">' + STAR[c.star] + "</span></div></div>" +
+      '<div style="margin-left:auto;text-align:right"><div class="ch-progress"><span>本章进度</span><span class="bar"><i style="width:' + p + '%"></i></span><b style="font-size:12px">' + p + '%</b></div>' +
+      (S.chapters[n] && S.chapters[n].completed ? '<span class="tag teal" style="margin-top:8px">' + I.check + " 已完成</span>" : "") + "</div></div>" +
+      '<div class="tabs">' + tabs + "</div>" + body + "</div>";
+  }
+
+  function viewOverview(c) {
+    const chips = c.concepts.map((k, i) => '<a class="tag line" href="#/chapter/' + c.n + '/concepts" data-act="jump-concept" data-key="c' + c.n + "-" + i + '" style="cursor:pointer">' + esc(k.en) + "</a>").join("");
+    return (
+      '<div class="big-q"><div class="lab">Big Question</div><p>' + esc(c.bigQ) + "</p></div>" +
+      '<div class="one-line">' + esc(c.oneLine) + "</div>" +
+      '<div class="grid g2" style="margin-top:22px;align-items:start">' +
+      '<div class="card pad"><div class="eyebrow" style="color:var(--teal)">Learning Objectives</div><h2 style="font-family:var(--serif);margin-bottom:10px">学完这一章，你应该能…</h2><div class="obj-list">' +
+      c.objectives.map((o, i) => '<div class="obj-item"><span class="n">' + (i + 1) + '</span><div><b>' + esc(o.zh) + '</b><span>' + esc(o.en) + "</span></div></div>").join("") +
+      "</div></div>" +
+      '<div><div class="card pad"><div class="spread"><h3 style="font-family:var(--serif)">本章概念地图</h3><span class="tiny muted">' + c.concepts.length + " 张卡</span></div>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">' + chips + "</div>" +
+      '<div class="divider"></div><div class="small muted">建议顺序：先读“大问题”，再看概念卡（每张点开），最后做自测。每张卡第一次打开会自动进入复习队列。</div>' +
+      '<div class="row" style="margin-top:16px"><a class="btn btn-primary" href="#/chapter/' + c.n + '/concepts">开始概念卡 ' + I.arrow + "</a>" +
+      '<a class="btn btn-ghost" href="#/chapter/' + c.n + '/quiz">直接自测</a></div></div>' +
+      '<div class="card pad" style="margin-top:14px;background:linear-gradient(135deg,#FFF9EE,#FBF0DF);border-color:#EEDDC2"><div class="eyebrow" style="color:var(--gold)">一句话记住</div><div style="font-family:var(--serif);font-size:15px;line-height:1.7">' + esc(c.oneLine) + "</div></div></div>" +
+      "</div>"
+    );
+  }
+
+  function viewConcepts(c) {
+    const cards = c.concepts.map((k, i) => {
+      const key = "c" + c.n + "-" + i;
+      const s = S.concepts[key];
+      const lvl = s ? s.lv : -1;
+      return (
+        '<article class="card cc" data-act="concept" data-key="' + key + '" id="' + key + '">' +
+        '<div class="top"><div><div class="term">' + esc(k.en) + '</div><div class="zh">' + esc(k.zh) + '</div></div><div style="text-align:right"><span class="stars">' + "★".repeat(k.star) + '</span><div class="tiny muted" style="margin-top:2px">' + STAR[k.star] + "</div></div></div>" +
+        '<div class="def">' + esc(k.def) + "</div>" +
+        '<div class="more">' + (lvl >= 0 ? "复习等级 " + lvl + " · 下次 " + prettyDate(s.due) : "点击展开详解") + '<span style="margin-left:auto">＋</span></div>' +
+        '<div class="detail">' +
+        '<div class="block"><div class="k">展开解释</div><p>' + esc(k.detail) + "</p></div>" +
+        (k.quote ? '<div class="block"><div class="k">教材原句 · 英文</div><div class="quote en-sentence">' + esc(k.quote) + "<i>" + esc(k.quoteZh || "") + "</i></div>" + (k.quoteNote ? '<div class="tiny" style="color:var(--coral-dark);margin-top:6px">' + esc(k.quoteNote) + "</div>" : "") + "</div>" : "") +
+        '<div class="block"><div class="k">澳洲/生活例子</div><p>' + esc(k.example) + "</p></div>" +
+        '<div class="block"><div class="k">考试易错点</div><div class="trap">' + esc(k.trap) + "</div></div>" +
+        "</div></article>"
+      );
+    }).join("");
+    return (
+      '<div class="spread" style="margin-bottom:14px"><div class="small muted">点开卡片展开详解；第一次打开会自动加入间隔复习。英文原句可切换到“中文优先”隐藏。</div>' +
+      '<div class="row"><a class="btn btn-ghost" href="#/chapter/' + c.n + '/hard">看难点</a><a class="btn btn-primary" href="#/chapter/' + c.n + '/quiz">做自测</a></div></div>' +
+      '<div class="concept-grid">' + cards + "</div>"
+    );
+  }
+
+  function viewHard(c) {
+    return '<div class="small muted" style="margin-bottom:14px">先看“为什么难”，再看“怎么破”。这些是考试最容易混的点，建议用自己的话复述一遍。</div>' +
+      c.hard.map((h, i) =>
+      '<div class="card hard-item' + (i === 0 ? " open" : "") + '" data-act="hard" id="hard-' + i + '">' +
+      '<button class="hard-q"><span class="badge">难点 ' + (i + 1) + "</span><b>" + esc(h.q.replace(/^难点\s*\d+\s*[：:]\s*/, "")) + '</b><span class="arrow">' + I.arrow + "</span></button>" +
+      '<div class="hard-body"><div class="why"><div class="k">为什么难</div><p>' + esc(h.why) + "</p></div>" +
+      '<div class="fix"><div class="k">怎么破</div><p>' + esc(h.fix) + "</p></div>" +
+      (h.sentence ? '<div class="sentence"><div class="k" style="color:var(--gold)">英文难句拆解</div><div class="en en-sentence">' + esc(h.sentence.en) + '</div><div class="zh">' + esc(h.sentence.zh) + '</div><div class="note">' + esc(h.sentence.note) + "</div></div>" : "") +
+      "</div></div>"
+    ).join("") + '<div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#/chapter/' + c.n + '/quiz">用自测检验 ' + I.arrow + "</a></div>";
+  }
+
+  function viewQuizIntro(c) {
+    const best = S.chapters[c.n] && S.chapters[c.n].quizBest;
+    return (
+      '<div class="quiz-box"><div class="card pad" style="text-align:center;padding:38px">' +
+      '<div style="font-size:38px;color:var(--coral)">' + I.target + "</div>" +
+      '<h2 style="font-family:var(--serif);margin-top:10px">第 ' + c.n + " 章自测</h2>" +
+      '<p class="muted small" style="max-width:460px;margin:8px auto 0">5 道单选题，覆盖本章核心概念与易混点。答错会自动进入错题本，答对后从错题本移除。</p>' +
+      (best != null ? '<div class="tag teal" style="margin-top:12px">历史最好 ' + best + "%</div>" : "") +
+      '<div class="row" style="justify-content:center;margin-top:20px"><a class="btn btn-primary btn-lg" href="#/quiz/' + c.n + '">开始自测 ' + I.arrow + "</a></div>" +
+      '<div class="tiny muted" style="margin-top:14px">建议先看完概念卡与难点，再回来做。</div></div></div>'
+    );
+  }
+
+  function viewSummary(c) {
+    const st = chapterState(c.n);
+    const rows = c.summary.map((s) => "<tr><td style=\"width:34%;font-weight:600\">" + esc(s.k) + '</td><td class="muted">' + esc(s.v) + "</td></tr>").join("");
+    const checks = c.checklist.map((t, i) =>
+      '<label class="obj-item" style="cursor:pointer"><input type="checkbox" data-act="check" data-i="' + i + '" ' + (st.checks[i] ? "checked" : "") + ' style="margin-top:4px;accent-color:var(--coral)">' +
+      '<div><b style="font-weight:500">' + esc(t) + "</b></div></label>"
+    ).join("");
+    return (
+      '<div class="grid g2" style="align-items:start">' +
+      '<div class="card pad"><h2 style="font-family:var(--serif)">5 分钟复盘</h2><table style="width:100%;border-collapse:collapse;margin-top:8px">' + rows + "</table></div>" +
+      '<div><div class="card pad"><h2 style="font-family:var(--serif)">自检清单</h2><div class="obj-list" style="margin-top:10px">' + checks + "</div>" +
+      '<button class="btn btn-primary" data-act="complete" data-ch="' + c.n + '" style="width:100%;margin-top:16px">' + (st.completed ? "已完成 · 再标记一次" : "标记本章完成") + "</button>" +
+      '<div class="tiny muted" style="text-align:center;margin-top:8px">完成后会计入进度与连续学习天数。</div></div>' +
+      '<div class="card pad" style="margin-top:14px"><div class="eyebrow" style="color:var(--teal)">下一步</div><div class="row" style="justify-content:space-between;margin-top:6px">' +
+      (c.n < 14 ? '<a class="btn btn-ghost" href="#/chapter/' + (c.n + 1) + '">第 ' + (c.n + 1) + " 章 " + I.arrow + "</a>" : '<a class="btn btn-ghost" href="#/quiz/mixed">综合挑战 ' + I.arrow + "</a>") +
+      '<a class="btn btn-soft" href="#/review">去复习</a></div></div></div></div>'
+    );
+  }
+
+  /* ---------- 复习 ---------- */
+  function renderReview() {
+    if (!review) {
+      const due = dueList();
+      if (!due.length) {
+        const next = ALL.filter((x) => S.concepts[x.key]).sort((a, b) => (S.concepts[a.key].due < S.concepts[b.key].due ? -1 : 1))[0];
+        $("#view").innerHTML =
+          '<div class="page"><div class="page-head"><div class="eyebrow">Spaced Repetition</div><h1>间隔复习</h1></div>' +
+          '<div class="card review-empty"><div style="font-size:40px;color:var(--teal)">' + I.check + "</div>" +
+          '<div class="big" style="font-family:var(--serif);font-size:24px;margin-top:12px">今天的复习已清空</div>' +
+          '<p class="muted small">' + (next ? "下一张卡片到期：" + prettyDate(S.concepts[next.key].due) + "。可以继续学新章节，或做一次综合小测。" : "还没有卡片进入复习队列。打开任意概念卡就会自动加入。") + "</p>" +
+          '<div class="row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="#/chapter/' + nextChapter() + '">学习新章节</a><a class="btn btn-ghost" href="#/quiz/mixed">综合小测</a></div></div></div>';
+        return;
+      }
+      const preview = due.slice(0, 6).map((x) => '<span class="tag line">' + esc(x.c.zh) + " · " + esc(x.c.concepts[x.i].en) + "</span>").join("");
+      $("#view").innerHTML =
+        '<div class="page"><div class="page-head"><div class="eyebrow">Spaced Repetition</div><h1>间隔复习</h1>' +
+        '<div class="page-sub">到期卡片 ' + due.length + " 张。先自己回忆，再翻面核对，最后按真实感受评分——评分决定下次出现的时间。</div></div>" +
+        '<div class="card pad" style="max-width:720px"><div class="spread"><div><b>今日队列</b><div class="small muted" style="margin-top:2px">预计 ' + Math.ceil(due.length * 0.6) + " 分钟</div></div><span class=\"tag coral\">" + due.length + " 张</span></div>" +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">' + preview + (due.length > 6 ? '<span class="tag line">…</span>' : "") + "</div>" +
+        '<button class="btn btn-primary btn-lg" data-act="start-review" style="width:100%;margin-top:20px">开始复习 ' + I.arrow + "</button></div>" +
+        '<div class="card pad" style="max-width:720px;margin-top:14px"><div class="eyebrow" style="color:var(--teal)">怎么评分</div>' +
+        '<div class="small muted" style="line-height:1.9">忘记 → 今天再来一次；模糊 → 1 天后再看；记得 → 按当前等级延长；很简单 → 跳一级。<br>不要凭“眼熟”打高分——能独立说出定义，才算“记得”。</div></div></div>';
+      return;
+    }
+    if (review.done) return renderReviewDone();
+    const item = review.queue[review.i];
+    const k = item.c.concepts[item.i];
+    const s = S.concepts[item.key] || { lv: 0, due: today() };
+    $("#view").innerHTML =
+      '<div class="page"><div class="review-stage">' +
+      '<div class="spread" style="margin-bottom:14px"><div class="small muted">第 ' + (review.i + 1) + " / " + review.queue.length + ' 张 · 第 ' + item.ch + " 章</div><div class=\"row\"><span class=\"tag line\">等级 " + s.lv + '</span><span class="tag line">下次 ' + prettyDate(s.due) + "</span></div></div>" +
+      '<div class="q-progress" style="margin-bottom:14px"><i style="width:' + Math.round((review.i / review.queue.length) * 100) + '%"></i></div>' +
+      '<div class="flash ' + (review.flipped ? "flipped" : "") + '" data-act="flip">' +
+      '<div class="fc-front"><div class="fc-tag">先回忆，再翻面</div><div class="fc-term">' + esc(k.en) + '</div><div class="fc-zh">' + esc(k.zh) + '</div>' +
+      '<div class="fc-hint">' + I.spark + " 在脑中说出定义与一个例子，然后点击翻面（空格）</div></div>" +
+      '<div class="fc-back"><div class="fc-tag">' + esc(k.zh) + "</div>" +
+      '<div class="tiny muted" style="margin-top:2px">' + esc(k.en) + "</div>" +
+      '<div class="def" style="margin-top:4px">' + esc(k.def) + "</div>" +
+      '<div class="ex"><b style="color:var(--ink)">详解：</b>' + esc(k.detail) + "</div>" +
+      '<div class="ex"><b style="color:var(--ink)">例子：</b>' + esc(k.example) + "</div>" +
+      "</div></div>" +
+      (review.flipped
+        ? '<div class="rate-row">' +
+          '<button class="rate" data-act="rate" data-r="0"><b>忘记</b><span>今天再来</span></button>' +
+          '<button class="rate" data-act="rate" data-r="1"><b>模糊</b><span>1 天后</span></button>' +
+          '<button class="rate" data-act="rate" data-r="2"><b>记得</b><span>按等级延长</span></button>' +
+          '<button class="rate" data-act="rate" data-r="3"><b>很简单</b><span>跳一级</span></button></div>'
+        : '<div class="tiny muted" style="text-align:center;margin-top:14px">空格翻面 · 评分后自动下一张</div>') +
+      "</div></div>";
+  }
+
+  function renderReviewDone() {
+    $("#view").innerHTML =
+      '<div class="page"><div class="card review-empty" style="max-width:640px;margin:0 auto">' +
+      '<div style="font-size:40px;color:var(--ok)">' + I.check + "</div>" +
+      '<div style="font-family:var(--serif);font-size:26px;margin-top:10px">本轮复习完成</div>' +
+      '<p class="muted">共复习 ' + review.total + " 张卡片。坚持每天清空队列，比一次刷 100 张更有效。</p>" +
+      '<div class="row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="#/home">回到今日</a><a class="btn btn-ghost" href="#/quiz/mixed">做个小测</a></div></div></div>';
+  }
+
+  function startReview() {
+    const q = dueList().slice(0, 30);
+    review = { queue: q, i: 0, flipped: false, done: false, total: q.length };
+    renderReview();
+  }
+
+  function rateCard(r) {
+    const item = review.queue[review.i];
+    const e = ensureSRS(item.key);
+    const t = today();
+    if (r === 0) { e.lv = 1; e.due = t; e.lapses = (e.lapses || 0) + 1; }
+    else if (r === 1) { e.lv = Math.max(1, e.lv); e.due = addDays(t, Math.max(1, Math.round(INTERVALS[e.lv] * 0.6))); }
+    else if (r === 2) { e.lv = Math.min(6, e.lv + 1); e.due = addDays(t, INTERVALS[e.lv]); }
+    else { e.lv = Math.min(6, e.lv + 2); e.due = addDays(t, INTERVALS[e.lv]); }
+    e.reps = (e.reps || 0) + 1;
+    e.last = t;
+    touch();
+    updateChrome("#/review");
+    review.i++;
+    review.flipped = false;
+    if (review.i >= review.queue.length) { review.done = true; }
+    renderReview();
+  }
+
+  /* ---------- 自测 ---------- */
+  function shuffle(a) {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+
+  function prepareItem(it) {
+    const q = byN[it.ch].quiz[it.qi];
+    const order = shuffle(q.opts.map((_, i) => i));
+    return Object.assign({}, it, { order, a: order.indexOf(q.a) });
+  }
+
+  function renderQuizHome() {
+    const cards = CH.map((c) => {
+      const best = S.chapters[c.n] && S.chapters[c.n].quizBest;
+      return '<a class="card pad" href="#/quiz/' + c.n + '" style="display:block">' +
+        '<div class="spread"><span class="tag line">Ch.' + c.n + '</span><span class="tiny muted">' + (best != null ? "最好 " + best + "%" : "未测试") + "</span></div>" +
+        '<h3 style="font-family:var(--serif);font-size:15px;margin-top:8px">' + esc(c.zh) + "</h3>" +
+        '<div class="small muted" style="margin-top:4px">5 题 · 约 4 分钟</div></a>';
+    }).join("");
+    $("#view").innerHTML =
+      '<div class="page"><div class="page-head"><div class="eyebrow">Quiz Centre</div><h1>自测中心</h1>' +
+      '<div class="page-sub">先做章节自测，再做综合挑战。交错练习（interleaving）能让大脑练习“判断该用哪个概念”，比按章刷题更接近考试。</div></div>' +
+      '<a class="card pad" href="#/quiz/mixed" style="display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#14232F,#23414A);color:#F2EADA;border:none;margin-bottom:22px">' +
+      '<div style="width:52px;height:52px;border-radius:14px;background:rgba(210,78,44,.25);display:grid;place-items:center;flex:0 0 52px">' + I.spark + "</div>" +
+      '<div><div style="font-family:var(--serif);font-size:21px">综合挑战 · 10 题</div><div class="small" style="color:#B9C8D2">跨 14 章随机抽题，训练概念辨别与迁移。</div></div>' +
+      '<span style="margin-left:auto">' + I.arrow + "</span></a>" +
+      '<div class="grid g3">' + cards + "</div></div>";
+  }
+
+  function startQuiz(mode) {
+    let items = [];
+    if (mode === "mixed") {
+      const pool = [];
+      CH.forEach((c) => c.quiz.forEach((q, i) => pool.push({ ch: c.n, qi: i })));
+      items = shuffle(pool).slice(0, 10);
+    } else if (mode === "wrong") {
+      items = S.wrong.map((w) => ({ ch: w.ch, qi: w.qi })).filter((x) => byN[x.ch] && byN[x.ch].quiz[x.qi]);
+      items = shuffle(items).slice(0, 20);
+    } else {
+      const c = byN[Number(mode)];
+      items = c.quiz.map((_, i) => ({ ch: c.n, qi: i }));
+    }
+    if (!items.length) { toast("暂时没有可练的题"); location.hash = "#/wrong"; return; }
+    items = items.map(prepareItem);
+    quiz = { items, idx: 0, answers: [], mode: String(mode) };
+    renderQuizPage(mode);
+  }
+
+  function renderQuizPage(mode) {
+    if (!quiz || String(quiz.mode) !== String(mode)) {
+      if (mode === "mixed" || mode === "wrong" || byN[Number(mode)]) { startQuiz(mode); return; }
+      renderQuizHome(); return;
+    }
+    if (quiz.idx >= quiz.items.length) return renderQuizResult();
+    const item = quiz.items[quiz.idx];
+    const c = byN[item.ch];
+    const q = c.quiz[item.qi];
+    const ans = quiz.answers[quiz.idx];
+    const opts = q.opts.map((_, i) => {
+      const orig = item.order ? item.order[i] : i;
+      const correctIndex = item.a != null ? item.a : q.a;
+      let cls = "q-opt";
+      if (ans) {
+        if (i === correctIndex) cls += " correct";
+        else if (i === ans.choice) cls += " wrong";
+      }
+      return '<button class="' + cls + '" data-act="answer" data-i="' + i + '" ' + (ans ? "disabled" : "") + '><span class="l">' + "ABCD"[i] + "</span><span>" + esc(q.opts[orig]) + "</span></button>";
+    }).join("");
+    const modeLabel = mode === "mixed" ? "综合挑战" : mode === "wrong" ? "错题重练" : "第 " + c.n + " 章";
+    const correctSoFar = quiz.answers.filter((x) => x && x.correct).length;
+    $("#view").innerHTML =
+      '<div class="page"><div class="quiz-box">' +
+      '<div class="spread" style="margin-bottom:6px"><a class="small muted" href="#/quiz">← 返回自测中心</a><span class="tag line">' + modeLabel + "</span></div>" +
+      '<div class="q-meta"><span>第 ' + (quiz.idx + 1) + " / " + quiz.items.length + ' 题</span><span class="q-progress"><i style="width:' + Math.round((quiz.idx / quiz.items.length) * 100) + '%"></i></span><span class="tiny">' + correctSoFar + " 对</span></div>" +
+      '<div class="card pad"><div class="q-stem">' + esc(q.q) + "</div>" +
+      '<div class="q-opts">' + opts + "</div>" +
+      '<div class="q-why ' + (ans ? "show" : "") + '"><b>解析</b>' + esc(q.why) + "</div>" +
+      '<div class="row" style="justify-content:flex-end;margin-top:18px">' +
+      (ans ? '<button class="btn btn-primary" data-act="next-q">' + (quiz.idx + 1 >= quiz.items.length ? "查看结果" : "下一题") + " " + I.arrow + "</button>" : '<span class="tiny muted">选择一个答案</span>') +
+      "</div></div></div></div>";
+  }
+
+  function answerQuiz(choice) {
+    if (quiz.answers[quiz.idx]) return;
+    const item = quiz.items[quiz.idx];
+    const q = byN[item.ch].quiz[item.qi];
+    const correct = choice === (item.a != null ? item.a : q.a);
+    quiz.answers[quiz.idx] = { choice, correct };
+    renderQuizPage(quiz.mode);
+  }
+
+  function nextQuiz() {
+    quiz.idx++;
+    if (quiz.idx >= quiz.items.length) return renderQuizResult();
+    renderQuizPage(quiz.mode);
+  }
+
+  function renderQuizResult() {
+    const correct = quiz.answers.filter((x) => x && x.correct).length;
+    const total = quiz.items.length;
+    const pct = Math.round((correct / total) * 100);
+    // 更新错题本与成绩
+    quiz.items.forEach((it, i) => {
+      const a = quiz.answers[i];
+      if (!a) return;
+      const keyMatch = (w) => w.ch === it.ch && w.qi === it.qi;
+      if (a.correct) S.wrong = S.wrong.filter((w) => !keyMatch(w));
+      else if (!S.wrong.some(keyMatch)) S.wrong.push({ ch: it.ch, qi: it.qi, ts: today() });
+    });
+    if (quiz.mode !== "mixed" && quiz.mode !== "wrong") {
+      const st = chapterState(Number(quiz.mode));
+      st.quizBest = Math.max(st.quizBest || 0, pct);
+    }
+    touch();
+    const msg = pct >= 80 ? "掌握得不错，可以进入下一章。" : pct >= 60 ? "基础有了，建议回看错题对应的概念卡。" : "别急，先回到概念卡，把定义与易混点重新过一遍。";
+    $("#view").innerHTML =
+      '<div class="page"><div class="quiz-box"><div class="card quiz-result">' +
+      '<div class="eyebrow">Result</div><div class="score-big">' + pct + "%</div>" +
+      '<div class="score-sub">答对 ' + correct + " / " + total + " 题</div>" +
+      '<p class="muted" style="margin-top:10px">' + msg + "</p>" +
+      '<div class="row" style="justify-content:center;margin-top:18px;flex-wrap:wrap">' +
+      '<button class="btn btn-primary" data-act="retry-quiz">再测一次</button>' +
+      '<a class="btn btn-ghost" href="#/wrong">查看错题本</a>' +
+      '<a class="btn btn-ghost" href="#/quiz">返回自测中心</a></div></div></div></div>';
+  }
+
+  /* ---------- 错题本 ---------- */
+  function renderWrong() {
+    if (!S.wrong.length) {
+      $("#view").innerHTML = '<div class="page"><div class="page-head"><div class="eyebrow">Mistake Log</div><h1>错题本</h1></div>' +
+        '<div class="card empty"><div class="big">还没有错题</div><p>做几道自测题，答错会自动收进来。重练答对后会自动移除。</p><a class="btn btn-primary" href="#/quiz/mixed">去做综合小测</a></div></div>';
+      return;
+    }
+    const rows = S.wrong.map((w) => {
+      const q = byN[w.ch] && byN[w.ch].quiz[w.qi];
+      if (!q) return "";
+      return '<div class="card pad" style="margin-bottom:10px"><div class="spread"><span class="tag line">Ch.' + w.ch + " · " + esc(byN[w.ch].zh) + '</span><span class="tiny muted">' + prettyDate(w.ts) + "</span></div>" +
+        '<div style="font-weight:600;margin-top:8px;font-size:14px">' + esc(q.q) + "</div>" +
+        '<div class="small muted" style="margin-top:6px">正确答案：' + esc(q.opts[q.a]) + "</div>" +
+        '<div class="tiny" style="margin-top:4px;color:var(--teal)">' + esc(q.why) + "</div>" +
+        '<div class="row" style="margin-top:10px"><a class="btn btn-soft" href="#/chapter/' + w.ch + '/concepts">回看概念</a><button class="btn btn-ghost" data-act="del-wrong" data-ch="' + w.ch + '" data-qi="' + w.qi + '">移除</button></div></div>';
+    }).join("");
+    $("#view").innerHTML = '<div class="page"><div class="page-head"><div class="eyebrow">Mistake Log</div><h1>错题本 · ' + S.wrong.length + " 题</h1>" +
+      '<div class="page-sub">错题不是“记答案”，而是“找出概念混淆点”。重练时先说出为什么错。</div></div>' +
+      '<div class="row" style="margin-bottom:16px"><a class="btn btn-primary" href="#/quiz/wrong">重练全部错题 ' + I.arrow + "</a></div>" + rows + "</div>";
+  }
+
+  /* ---------- 术语表 ---------- */
+  function glossaryItems() {
+    const items = ALL.map((x) => ({ en: x.c.concepts[x.i].en, zh: x.c.concepts[x.i].zh, def: x.c.concepts[x.i].def, ch: x.ch }));
+    (DATA.extras || []).forEach((e) => items.push(e));
+    return items.sort((a, b) => a.en.toLowerCase().localeCompare(b.en.toLowerCase()));
+  }
+
+  let glossQ = "", glossCh = "all";
+  function renderGlossary() {
+    const all = glossaryItems();
+    const list = all.filter((x) => glossCh === "all" || x.ch === Number(glossCh));
+    const rows = list.map((x) => '<tr data-s="' + esc((x.en + " " + x.zh + " " + x.def).toLowerCase()) + '" data-ch="' + x.ch + '"><td><div class="en">' + esc(x.en) + '</div></td><td class="zh">' + esc(x.zh) + '</td><td>' + esc(x.def) + '</td><td class="tiny muted" style="white-space:nowrap">Ch.' + x.ch + "</td></tr>").join("");
+    const opts = '<option value="all">全部章节</option>' + CH.map((c) => '<option value="' + c.n + '"' + (String(c.n) === String(glossCh) ? " selected" : "") + ">Ch." + c.n + " " + esc(c.zh) + "</option>").join("");
+    $("#view").innerHTML =
+      '<div class="page"><div class="page-head"><div class="eyebrow">Glossary</div><h1>中英术语表</h1>' +
+      '<div class="page-sub">' + all.length + " 个核心术语。考试看到英文题干时，先认出术语，再回忆中文解释与例子。</div></div>" +
+      '<div class="row" style="margin-bottom:16px;flex-wrap:wrap"><div class="search"><span>' + I.search + '</span><input id="gsearch" placeholder="搜索英文 / 中文 / 解释…" value="' + esc(glossQ) + '"></div>' +
+      '<select id="gch">' + opts + "</select><span class=\"small muted\" id=\"gcount\">" + list.length + " 条</span></div>" +
+      '<div class="card" style="overflow-x:auto"><table class="gloss-table"><thead><tr><th style="width:22%">English</th><th style="width:16%">中文</th><th>一句话解释</th><th style="width:8%">章节</th></tr></thead><tbody id="gtbody">' +
+      (rows || '<tr><td colspan="4" class="gloss-empty">没有匹配的术语。</td></tr>') + "</tbody></table></div></div>";
+
+    function apply() {
+      const box = $("#gsearch");
+      const q = (box && box.value ? box.value : "").trim().toLowerCase();
+      let n = 0;
+      $$("#gtbody tr[data-s]").forEach((tr) => {
+        const ok = (!q || tr.dataset.s.includes(q)) && (glossCh === "all" || tr.dataset.ch === String(glossCh));
+        tr.style.display = ok ? "" : "none";
+        if (ok) n++;
+      });
+      const cEl = $("#gcount");
+      if (cEl) cEl.textContent = n + " 条";
+    }
+    const inp = $("#gsearch");
+    if (inp) inp.addEventListener("input", function () { glossQ = this.value; apply(); });
+    const sel = $("#gch");
+    if (sel) sel.addEventListener("change", function () { glossCh = this.value; apply(); });
+    apply();
+  }
+
+  /* ---------- 方法 ---------- */
+  function renderMethod() {
+    const principles = [
+      ["主动回忆", "Active Recall", "合上书，用自己的话复述定义，再对照。比反复划线和重读有效得多。", "Roediger & Karpicke (2006)：测试效应。"],
+      ["间隔重复", "Spaced Repetition", "在“快忘记”的时候复习。系统按 1/3/7/16/35/75 天安排，避免临考突击。", "Cepeda et al. (2006)：分散练习优于集中练习。"],
+      ["交错练习", "Interleaving", "把不同章节的题混着做，训练“判断该用哪个概念”，而不是机械重复。", "Rohrer & Taylor (2007)：交错提升迁移。"],
+      ["精细化提问", "Elaborative Interrogation", "每学一个概念，问“为什么”“如果……会怎样”“和什么容易混”。", "Dunlosky et al. (2013)：高效用学习策略。"],
+      ["双重编码", "Dual Coding", "文字 + 结构图/例子同时编码。本系统的概念地图与对比表就是为此设计。", "Paivio (1986)：图像与语言双通道。"],
+      ["睡眠与间隔", "Sleep & Consolidation", "学习后睡够，记忆才巩固。每天 25 分钟，比周末突击 5 小时更可持续。", "Walker (2017)：睡眠对记忆巩固的作用。"]
+    ].map((p, i) => '<div class="principle"><div class="n">' + (i + 1) + "</div><div><b>" + p[0] + '<span class="en">' + p[1] + "</span></b><p>" + p[2] + '</p><div class="cite">' + p[3] + "</div></div></div>").join("");
+
+    $("#view").innerHTML =
+      '<div class="page"><div class="page-head"><div class="eyebrow">How to Learn</div><h1>学习方法</h1>' +
+      '<div class="page-sub">这套系统的目标不是“看完”，而是“记住并能用”。以下六个原则来自学习科学，也是本工具的设计依据。</div></div>' +
+      '<div class="grid g2" style="align-items:start"><div class="card pad">' + principles + "</div>" +
+      '<div><div class="card pad"><h2 style="font-family:var(--serif)">每天 25 分钟怎么用</h2>' +
+      '<div class="plan-step"><div class="time">0–3′</div><div><b>清空复习队列</b><span>先回忆，再看答案；凭真实感受评分。</span></div></div>' +
+      '<div class="plan-step"><div class="time">3–15′</div><div><b>学 5–7 张新概念卡</b><span>每张：读定义 → 合上复述 → 看例子 → 记易错点。</span></div></div>' +
+      '<div class="plan-step"><div class="time">15–22′</div><div><b>做本章 5 题自测</b><span>错题立刻回看对应概念，不抄答案。</span></div></div>' +
+      '<div class="plan-step"><div class="time">22–25′</div><div><b>写一句总结</b><span>用“它是什么、为什么重要、和什么容易混”三句话收尾。</span></div></div></div>' +
+      '<div class="card pad" style="margin-top:14px"><h2 style="font-family:var(--serif)">每周复盘（20 分钟）</h2><div class="small muted" style="line-height:1.9">① 看热力图是否断档；② 清空错题本；③ 做一次综合挑战；④ 挑一个最弱的单元，重看它的“难点注解”；⑤ 给下周定一个可执行的小目标（例如“每天 10 张卡 + 2 章自测”）。</div></div>' +
+      '<div class="card pad" style="margin-top:14px;background:linear-gradient(135deg,#FFF9EE,#FBF0DF);border-color:#EEDDC2"><div class="eyebrow" style="color:var(--gold)">可持续的关键</div><div class="small" style="line-height:1.9">每天只做“最小可完成量”：复习到期卡 + 5 张新卡。状态好再加量；状态差也别清零。连续性比强度更重要。</div></div></div></div></div>';
+  }
+
+  /* ---------- 设置 ---------- */
+  function renderSettings() {
+    $("#view").innerHTML =
+      '<div class="page" style="max-width:820px"><div class="page-head"><div class="eyebrow">Settings</div><h1>设置与数据</h1>' +
+      '<div class="page-sub">进度保存在本机浏览器（localStorage）。换设备时用导出/导入迁移。</div></div>' +
+      '<div class="card pad"><div class="set-row"><div class="lab"><b>每日新卡目标</b><span>建议 10 张；考前可调到 15–20。</span></div><div class="seg" id="goalSeg">' +
+      [5, 10, 15, 20].map((g) => '<button data-goal="' + g + '" class="' + (S.settings.goal === g ? "active" : "") + '">' + g + "</button>").join("") + "</div></div>" +
+      '<div class="set-row"><div class="lab"><b>语言显示</b><span>“中文优先”会隐藏较长的英文原句，保留术语。</span></div><div class="seg" id="langSeg">' +
+      '<button data-lang="both" class="' + (S.settings.lang === "both" ? "active" : "") + '">中英对照</button><button data-lang="zh" class="' + (S.settings.lang === "zh" ? "active" : "") + '">中文优先</button></div></div>' +
+      '<div class="set-row"><div class="lab"><b>数据导出</b><span>生成 JSON 备份，可用于换设备或交作业前留档。</span></div><button class="btn btn-ghost" data-act="export">' + I.down + " 导出</button></div>" +
+      '<div class="set-row"><div class="lab"><b>数据导入</b><span>用之前导出的 JSON 覆盖当前进度。</span></div><button class="btn btn-ghost" data-act="import">' + I.up + " 导入</button></div>" +
+      '<div class="set-row"><div class="lab"><b>清空进度</b><span>不可恢复，请先导出备份。</span></div><button class="btn btn-ghost" style="color:var(--bad);border-color:#E7C4C4" data-act="reset">清空</button></div></div>' +
+      '<div class="card pad" style="margin-top:16px"><div class="eyebrow" style="color:var(--teal)">使用建议</div><div class="small muted" style="line-height:1.9">· 每天固定一个时间段（例如早课后 25 分钟），形成习惯。<br>· 先复习，再学新内容；复习永远优先。<br>· 自测错题要回看概念卡，而不是背答案。<br>· 每完成一章，用“总结”页的三句话自述一遍。</div></div>' +
+      '<div class="tiny muted" style="margin-top:18px">内容依据：Armstrong et al., <i>Principles of Marketing</i>, 8th Australian edition (Pearson, 2021)。本工具为学习辅助，不替代教材原文。</div></div>';
+    $$("#goalSeg button").forEach((b) => b.addEventListener("click", () => { S.settings.goal = Number(b.dataset.goal); save(); renderSettings(); }));
+    $$("#langSeg button").forEach((b) => b.addEventListener("click", () => { S.settings.lang = b.dataset.lang; document.body.classList.toggle("lang-zh", S.settings.lang === "zh"); save(); renderSettings(); }));
+  }
+
+  /* ---------- 模态 / toast ---------- */
+  function modal(html) {
+    const m = $("#modal");
+    m.innerHTML = '<div class="modal">' + html + "</div>";
+    m.classList.add("show");
+  }
+  function closeModal() { $("#modal").classList.remove("show"); $("#modal").innerHTML = ""; }
+  let toastT;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove("show"), 1900);
+  }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest("[data-act]");
+    if (!a) {
+      if (e.target.classList && e.target.classList.contains("scrim")) { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
+      return;
+    }
+    const act = a.dataset.act;
+    if (act === "drawer") { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); return; }
+    if (act === "toggle-part") { const el = $("#part-" + a.dataset.p); if (el) el.classList.toggle("collapsed"); return; }
+    if (act === "tab") { chapterTab = a.dataset.tab; const n = Number(parseHash().a); try { history.replaceState(null, "", "#/chapter/" + n + "/" + chapterTab); } catch (e) {} renderChapter(n); return; }
+    if (act === "concept") {
+      const key = a.dataset.key;
+      const first = !S.concepts[key];
+      a.classList.toggle("open");
+      if (first) {
+        ensureSRS(key);
+        const used = S.newToday[today()] || 0;
+        S.newToday[today()] = used + 1;
+        touch();
+      }
+      const s = S.concepts[key];
+      const more = a.querySelector(".more");
+      if (more && s) more.innerHTML = "复习等级 " + s.lv + " · 下次 " + prettyDate(s.due) + '<span style="margin-left:auto">' + (a.classList.contains("open") ? "－" : "＋") + "</span>";
+      return;
+    }
+    if (act === "jump-concept") {
+      e.preventDefault();
+      chapterTab = "concepts";
+      renderChapter(Number(parseHash().a));
+      const key = a.dataset.key;
+      if (key && !S.concepts[key]) {
+        ensureSRS(key);
+        S.newToday[today()] = (S.newToday[today()] || 0) + 1;
+        touch();
+      }
+      setTimeout(() => {
+        const el = $("#" + key);
+        if (el) { el.classList.add("open"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      }, 40);
+      return;
+    }
+    if (act === "hard") { a.classList.toggle("open"); return; }
+    if (act === "start-review") { startReview(); return; }
+    if (act === "flip") { review.flipped = !review.flipped; renderReview(); return; }
+    if (act === "rate") { rateCard(Number(a.dataset.r)); return; }
+    if (act === "answer") { answerQuiz(Number(a.dataset.i)); return; }
+    if (act === "next-q") { nextQuiz(); return; }
+    if (act === "retry-quiz") { startQuiz(quiz.mode); return; }
+    if (act === "complete") {
+      const n = Number(a.dataset.ch);
+      chapterState(n).completed = true;
+      S.lastChapter = n;
+      touch(); save();
+      toast("第 " + n + " 章已完成 ✓");
+      renderChapter(n);
+      return;
+    }
+    if (act === "search") { location.hash = "#/glossary"; setTimeout(() => { const el = $("#gsearch"); if (el) el.focus(); }, 60); return; }
+    if (act === "export") {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = "POM-progress-" + today() + ".json";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast("已导出进度备份");
+      return;
+    }
+    if (act === "import") { $("#fileInput").click(); return; }
+    if (act === "reset") {
+      modal('<h3>清空全部进度？</h3><p>概念卡、复习记录、错题与统计都会被删除，且无法恢复。建议先导出备份。</p><div class="actions"><button class="btn btn-ghost" data-act="close-modal">取消</button><button class="btn btn-primary" style="background:var(--bad)" data-act="do-reset">确认清空</button></div>');
+      return;
+    }
+    if (act === "do-reset") { S = defaultState(); save(); closeModal(); toast("已清空"); location.hash = "#/home"; render(); return; }
+    if (act === "close-modal") { closeModal(); return; }
+    if (act === "del-wrong") {
+      S.wrong = S.wrong.filter((w) => !(w.ch === Number(a.dataset.ch) && w.qi === Number(a.dataset.qi)));
+      save(); renderWrong(); return;
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    if (e.target.matches('input[data-act="check"]')) {
+      const n = Number(parseHash().a);
+      const st = chapterState(n);
+      st.checks[Number(e.target.dataset.i)] = e.target.checked;
+      save();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeModal(); $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
+    if (!review || review.done) return;
+    if (e.code === "Space") { e.preventDefault(); if (!review.flipped) { review.flipped = true; renderReview(); } }
+    if (review.flipped && ["1", "2", "3", "4"].includes(e.key)) { rateCard(Number(e.key) - 1); }
+  });
+
+  $("#fileInput").addEventListener("change", function (e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = function () {
+      try {
+        const obj = JSON.parse(r.result);
+        if (!obj || !obj.concepts || !obj.chapters) throw new Error("bad");
+        S = Object.assign(defaultState(), obj, { settings: Object.assign(defaultState().settings, obj.settings || {}) });
+        save();
+        document.body.classList.toggle("lang-zh", S.settings.lang === "zh");
+        toast("导入成功");
+        location.hash = "#/home"; render();
+      } catch (err) { toast("文件格式不正确"); }
+    };
+    r.readAsText(f);
+    e.target.value = "";
+  });
+
+  /* ---------- 启动 ---------- */
+  buildSidebar();
+  buildTopbar();
+  document.body.classList.toggle("lang-zh", S.settings.lang === "zh");
+  if (!location.hash) location.hash = "#/home";
+  window.addEventListener("hashchange", function () {
+    review = null; quiz = null;
+    render();
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
