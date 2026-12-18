@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微观经济学预习工作台 · Principles of Microeconomics</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app">
+
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">μ</div>
+      <div class="brand-txt">
+        <strong>微观经济学预习台</strong>
+        <span>Micro · Preview</span>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="pt"><span>总进度</span><span id="globalPct">0%</span></div>
+      <div class="bar"><i id="globalBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="side-sec">
+      <p class="side-label">学习</p>
+      <div class="nav-item" data-route="#/">
+        <span class="num">◉</span><span>总览与学习法</span>
+      </div>
+      <div class="nav-item" data-route="#/review">
+        <span class="num">↻</span><span>今日复习</span><span class="dot" id="dueDot"></span>
+      </div>
+      <div class="nav-item" data-route="#/mix">
+        <span class="num">✻</span><span>交错测验</span>
+      </div>
+      <div class="nav-item" data-route="#/glossary">
+        <span class="num">A</span><span>中英术语表</span>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <p class="side-label">教材单元</p>
+      <div id="unitNav"></div>
+    </div>
+
+    <p class="tiny muted" style="margin-top:26px;padding:0 8px;line-height:1.6">
+      基于教材 8 个 Section 的<br>课前预习系统
+    </p>
+  </aside>
+
+  <div id="content">
+    <div class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="搜索概念 / 术语…" autocomplete="off">
+      </div>
+      <button class="icon-btn" id="themeBtn" title="切换深色模式">◐</button>
+    </div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/u1.js"></script>
+<script src="data/u2.js"></script>
+<script src="data/u3.js"></script>
+<script src="data/u4.js"></script>
+<script src="data/u5.js"></script>
+<script src="data/u6.js"></script>
+<script src="data/u7.js"></script>
+<script src="data/u8.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>
